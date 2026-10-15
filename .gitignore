@@ -1,4 +1,1 @@
-.venv/
-/data/raw/*
-!/data/raw/.gitkeep
-!/data/raw/.gitignore
+*.db
