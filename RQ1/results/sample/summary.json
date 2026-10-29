@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-10-29T17:23:58.317189+00:00",
+  "analysis_scope": "All collected filename matches",
+  "unique_content_hashes": 13000,
+  "file_occurrences": 29786,
+  "distinct_repo_content_placements": 23413,
+  "duplicate_file_occurrences": 16786,
+  "duplicate_file_fraction": 0.5635533472100988,
+  "content_hashes_in_2plus_repositories": 2854,
+  "fraction_contents_in_2plus_repositories": 0.21953846153846154,
+  "extra_repo_placements_beyond_first": 10413,
+  "maximum_repositories_for_one_content_hash": 132,
+  "top_1pct_hash_count": 130,
+  "top_1pct_share_of_extra_repo_placements": 0.4093921060213195,
+  "method": "Group by git blob hash file_sha; for each group count distinct repo_full_name; cross-repository reuse placements = max(distinct repositories - 1, 0).",
+  "limitations": "This is a July 2026 snapshot. Identical hashes mean identical bytes; different hashes do not establish independent origin. The top-1% measure uses groups ranked by distinct repositories. Sample estimates cannot be reported as full-dataset totals."
+}

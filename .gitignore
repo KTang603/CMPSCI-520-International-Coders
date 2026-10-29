@@ -1,2 +1,5 @@
-
 .DS_Store
+
+# GitSkills datasets
+/data/raw/*.db
+/data/raw/*.zip
