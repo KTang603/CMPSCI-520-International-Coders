@@ -3,3 +3,5 @@
 # GitSkills datasets
 /data/raw/*.db
 /data/raw/*.zip
+.venv
+venv
