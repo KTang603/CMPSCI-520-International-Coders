@@ -11,3 +11,6 @@ venv
 
 # Local backup scripts
 /RQ1/scripts/gitskills_sqlite_backup.py
+
+# HF validation: large per-content output
+/RQ1/hf_validation/results/reuse_by_content.csv
