@@ -1,0 +1,18 @@
+{
+  "skill_occurrences_with_valid_hash": 29786,
+  "mechanism_candidate_occurrences": {
+    "unknown": 27711,
+    "catalog_candidate": 848,
+    "scaffolding_candidate": 1223,
+    "direct_addition_candidate": 4
+  },
+  "history_fetched_occurrences": 3010,
+  "limitations": [
+    "Mechanism labels are keyword-based candidates from paths and available commit messages, not verified causes.",
+    "Identical hashes show identical bytes, not whether transfer was direct, catalog-mediated, or generated.",
+    "Earliest observed commit is a possible origin clue, not proof; histories are sampled and track current paths.",
+    "Catalog and scaffolding evidence require inspecting repository manifests, documentation, and generator files.",
+    "Counts describe the available sample and must not be interpreted as full-dataset prevalence."
+  ],
+  "output": "rq2_skill_evidence.csv"
+}
