@@ -1,0 +1,4 @@
+RQ1/results/full/content_repository_placements.csv.gz filter=lfs diff=lfs merge=lfs -text
+RQ1/results/full/reuse_by_content.csv filter=lfs diff=lfs merge=lfs -text
+RQ1/results/full/repository_classification_inputs.csv filter=lfs diff=lfs merge=lfs -text
+RQ1/results/full/repository_reuse.csv filter=lfs diff=lfs merge=lfs -text

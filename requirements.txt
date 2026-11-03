@@ -1,2 +1,3 @@
 # Optional for scatterplot output (analysis itself uses only Python's standard library).
 matplotlib>=3.7,<4
+duckdb>=1.4,<1.5

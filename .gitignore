@@ -3,3 +3,11 @@
 # GitSkills datasets
 /data/raw/*.db
 /data/raw/*.zip
+.venv
+venv
+
+# Generated RQ1 analysis data
+/RQ1/results/full/
+
+# Local backup scripts
+/RQ1/scripts/gitskills_sqlite_backup.py
