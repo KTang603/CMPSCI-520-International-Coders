@@ -139,7 +139,6 @@ def analyze_rq1(conn: duckdb.DuckDBPyConnection, output_dir: Path,
     )
     return summary
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description='GitSkills RQ1 via DuckDB (local sample or remote full dataset)')
     parser.add_argument('--source', choices=['sample', 'full', 'parquet'], default='sample',
