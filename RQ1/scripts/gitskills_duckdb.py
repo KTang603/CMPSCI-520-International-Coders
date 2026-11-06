@@ -295,6 +295,24 @@ def analyze_rq1(conn: duckdb.DuckDBPyConnection, output_dir: Path,
     return summary
 
 
+
+def create_run_dir() -> Path:
+    """Create a unique, date-organized directory for one command execution."""
+    now = datetime.now()
+    run_dir = (
+        Path('RQ1/results/runs')
+        / now.strftime('%Y-%m-%d')
+        / now.strftime('%H-%M-%S-%f')
+    )
+    run_dir.mkdir(parents=True, exist_ok=False)
+    return run_dir
+
+
+def save_json(output: dict, destination: Path) -> None:
+    """Save a small command result as formatted JSON."""
+    destination.write_text(json.dumps(output, indent=2) + '\n', encoding='utf-8')
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description='GitSkills RQ1 via DuckDB (local sample or remote full dataset)')
     parser.add_argument('--source', choices=['sample', 'full', 'parquet'], default='sample',
@@ -308,22 +326,36 @@ def main() -> int:
     sub.add_parser('validate')
     rq1 = sub.add_parser('rq1')
     rq1.add_argument('--output-dir', type=Path,
-                     help='Output directory (defaults to RQ1/results/<source>)')
+                     help='Output directory override (default: automatic date/time-stamped run folder)')
     rq1.add_argument('--only-skill-filename', action='store_true',
                      help='Case-insensitive exact SKILL.md filename filter')
     args = parser.parse_args()
     try:
         conn, description = open_source(args)
         try:
+            # Each execution gets its own date/time-stamped output directory.
+            # For rq1, an explicitly supplied --output-dir remains an override.
+            run_dir = (
+                args.output_dir if args.command == 'rq1' and args.output_dir
+                else create_run_dir()
+            )
+
             if args.command == 'inspect':
                 output = inspect(conn)
+                save_json(output, run_dir / 'inspect.json')
+                saved_to = run_dir
             elif args.command == 'validate':
                 output = validate(conn)
+                save_json(output, run_dir / 'validate.json')
+                saved_to = run_dir
             else:
-                output_dir = args.output_dir or Path('RQ1/results') / args.source
+                output_dir = args.output_dir or run_dir
                 output = analyze_rq1(conn, output_dir, args.only_skill_filename,
                                      args.source, description)
+                saved_to = output_dir
+
             print(json.dumps(output, indent=2))
+            print(f'\nSaved outputs to: {saved_to.resolve()}', file=sys.stderr)
         finally:
             conn.close()
         return 0
