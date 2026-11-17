@@ -1,0 +1,19 @@
+{
+  "analysis": "Sibling-file SHA similarity for repository pairs sharing identical skill content",
+  "similarity_measure": "Jaccard: matching distinct sibling entry_sha values / union of distinct sibling entry_sha values",
+  "repository_skill_pairs": 262618,
+  "comparable_pairs": 5,
+  "pair_counts_by_classification": {
+    "100% same": 4,
+    "50% or less": 1,
+    "not_comparable_missing_sibling_data": 262606,
+    "not_comparable_no_sibling_hashes": 7
+  },
+  "limitations": [
+    "This is a bundle-similarity signal, not proof of direct copying, catalog use, or scaffolding.",
+    "Sibling data may be recorded only for representative skill copies; missing data is marked not comparable.",
+    "Directories and sibling entries without entry_sha are excluded from the similarity calculation.",
+    "Exactly 50% is included in the 50% or less category."
+  ],
+  "output": "rq2_sibling_similarity.csv"
+}
