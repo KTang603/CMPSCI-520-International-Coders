@@ -134,6 +134,7 @@ def main() -> int:
             average_similarity_by_file_sha = get_average_sibling_similarity_by_file_sha(conn)
         write_similarity_csv(args.output, average_similarity_by_file_sha)
         print(f'Wrote {len(average_similarity_by_file_sha)} file_sha values to {args.output}')
+
         return 0
     except (OSError, sqlite3.Error, ValueError) as exc:
         print(f'Error: {exc}', file=sys.stderr)
