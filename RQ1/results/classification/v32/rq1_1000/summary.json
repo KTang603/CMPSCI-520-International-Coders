@@ -1,0 +1,52 @@
+{
+  "analysis_scope": "1,000-repository stress-test sample only",
+  "remote_source": "Hugging Face mvaccargiu/gitskills, 31 artifact Parquet shards",
+  "sample_repositories": 1000,
+  "matched_repositories_with_valid_hashes": 1000,
+  "file_occurrences": 8068,
+  "unique_content_hashes": 7202,
+  "distinct_repository_content_placements": 7293,
+  "within_sample_extra_placements_beyond_first": 91,
+  "singleton_content_hashes": 7140,
+  "singleton_fraction": 0.9913912801999445,
+  "content_hashes_in_2plus_repositories": 62,
+  "fraction_contents_in_2plus_repositories": 0.00860871980005554,
+  "maximum_repositories_for_one_content_hash": 7,
+  "gini_reuse_concentration": 0.012398992723085644,
+  "top_1pct_hash_count": 73,
+  "top_1pct_share_of_distinct_repository_placements": 0.022487316604963663,
+  "top_1pct_share_of_extra_repository_placements": 1.0,
+  "known_category_count_distribution_per_content": {
+    "1": 6288,
+    "2": 16,
+    "3": 6,
+    "4": 3
+  },
+  "classifier_primary_category_counts": {
+    "unknown": 128,
+    "template_scaffold": 16,
+    "agent_skill_collection": 400,
+    "library_framework": 65,
+    "documentation": 18,
+    "plugin_extension": 18,
+    "developer_tool": 103,
+    "application": 174,
+    "personal_portfolio": 18,
+    "infrastructure_config": 24,
+    "education_tutorial": 16,
+    "catalog_collection": 5,
+    "research": 10,
+    "other": 4,
+    "dataset": 1
+  },
+  "classifier_method_counts": {
+    "abstained": 25,
+    "llm_unvalidated": 972,
+    "rules_unvalidated": 3
+  },
+  "classifier_processing_status_counts": {
+    "insufficient_evidence": 128,
+    "needs_review": 872
+  },
+  "classification_caveat": "Category-level results are exploratory. LLM predictions are unvalidated and unknown repositories are retained separately."
+}

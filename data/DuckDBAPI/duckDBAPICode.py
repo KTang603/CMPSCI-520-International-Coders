@@ -10,11 +10,13 @@ import argparse
 import json
 import math
 import re
+import socket
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from urllib.parse import quote
 try:
     import duckdb
 except ImportError:
@@ -54,46 +56,84 @@ def load_extension(conn: duckdb.DuckDBPyConnection, extension: str) -> None:
             ) from exc
 
 
-def list_remote_parquets() -> list[str]:
-    """List published Parquet shards using the Hugging Face public API.
+def _urlopen_ipv4(request, timeout=40):
+    """Open a request using IPv4 when available."""
+    original = socket.getaddrinfo
 
-    Discovering filenames avoids assuming particular shard names or glob support.
-    """
+    def ipv4_only(*args, **kwargs):
+        addresses = original(*args, **kwargs)
+        ipv4 = [item for item in addresses if item[0] == socket.AF_INET]
+        return ipv4 or addresses
+
+    socket.getaddrinfo = ipv4_only
+    try:
+        return urlopen(request, timeout=timeout)
+    finally:
+        socket.getaddrinfo = original
+
+
+def list_remote_parquets() -> list[str]:
+    """Discover Parquet shards and resolve them to temporary Hugging Face CDN URLs."""
     next_url = HF_API
-    urls: set[str] = set()
-    seen_pages: set[str] = set()
+    urls = set()
+    seen_pages = set()
+
     while next_url:
         if next_url in seen_pages:
             raise RuntimeError('Hugging Face pagination repeated a page.')
         seen_pages.add(next_url)
+
         req = Request(next_url, headers={'User-Agent': 'CS520-GitSkills-RQ1/1.0'})
         try:
-            with urlopen(req, timeout=40) as response:
+            with _urlopen_ipv4(req, timeout=40) as response:
                 payload = json.load(response)
                 link = response.headers.get('Link', '')
         except (OSError, URLError, ValueError) as exc:
             raise RuntimeError(f'Cannot list Hugging Face artifacts: {exc}') from exc
+
         if not isinstance(payload, list):
             raise RuntimeError('Unexpected Hugging Face API response; expected a file list.')
+
         for item in payload:
             if not isinstance(item, dict):
                 continue
-            path = item.get('path', '')
-            if not isinstance(path, str) or not path.endswith('.parquet'):
+
+            file_path = item.get('path', '')
+            if not isinstance(file_path, str) or not file_path.endswith('.parquet'):
                 continue
             if item.get('type') not in (None, 'file'):
                 continue
-            if not path.startswith(HF_ARTIFACTS_DIR + '/'):
+            if not file_path.startswith(HF_ARTIFACTS_DIR + '/'):
                 continue
-            urls.add(f'hf://datasets/{DATASET_ID}/{path}')
+
+            resolve_url = (
+                f'https://huggingface.co/datasets/{DATASET_ID}/resolve/main/'
+                f'{quote(file_path, safe="/")}'
+            )
+
+            try:
+                request = Request(resolve_url, method='HEAD')
+                with _urlopen_ipv4(request, timeout=40) as response:
+                    cdn_url = response.geturl()
+                    if not cdn_url.startswith('https://'):
+                        raise RuntimeError(f'Unexpected CDN URL for {file_path}')
+                    urls.add(cdn_url)
+            except (OSError, URLError, ValueError) as exc:
+                raise RuntimeError(
+                    f'Cannot resolve Parquet shard {file_path}: {exc}'
+                ) from exc
+
         match = re.search(r'<([^>]+)>;\s*rel="?next"?', link)
         next_url = match.group(1) if match else None
+
         if next_url and len(seen_pages) >= 100:
             raise RuntimeError('Hugging Face listing exceeded 100 pages; review pagination.')
+
     if not urls:
         raise RuntimeError('No artifact Parquet files found on Hugging Face.')
-    return sorted(urls)
 
+    print(f'Resolved {len(urls)} Parquet shards to CDN URLs.', file=sys.stderr)
+    return sorted(urls)
 
 def open_source(args: argparse.Namespace) -> tuple[duckdb.DuckDBPyConnection, str]:
     """Return an isolated DuckDB connection with an `artifacts` view."""

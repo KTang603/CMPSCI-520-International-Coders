@@ -1,0 +1,26 @@
+{
+  "project": "GitSkills Repository Classification v2",
+  "snapshot_rows": 282200,
+  "distinct_repository_ids": 282191,
+  "duplicate_rows": 9,
+  "missing_descriptions": 113141,
+  "full_dataset_rules_only_smoke": {
+    "input_rows_visited": 282191,
+    "stored_predictions": 282191,
+    "rule_candidate_needs_review": 55722,
+    "insufficient_evidence": 226469,
+    "human_verified_accuracy": null
+  },
+  "testing": {
+    "automated_v2_tests_passed": 12,
+    "supervised_training_and_evaluation_smoke": "passed on synthetic data only",
+    "github_api_live_tested": false,
+    "ollama_live_tested": false,
+    "full_local_44gb_db_tested": false
+  },
+  "warnings": [
+    "Rules-only candidate labels have not been independently validated.",
+    "Synthetic held-out metrics are not dataset research results.",
+    "README extraction is contingent on actual source data / GitHub API enrichment."
+  ]
+}

@@ -1,5 +1,6 @@
 """Mandatory LLM orchestration: not a silent baseline, model safety, resume."""
 import csv
+from contextlib import closing
 import json
 import sqlite3
 import sys
@@ -53,7 +54,7 @@ class RequiredLLMTest(unittest.TestCase):
         self.assertEqual(r2['newly_completed_this_command'],1)
         self.assertTrue(r2['all_repositories_llm_processed'])
         self.assertEqual(propose.call_count,3)
-        with sqlite3.connect(self.store) as con:
+        with closing(sqlite3.connect(self.store)) as con:
             data = [json.loads(row[0]) for row in con.execute('SELECT payload FROM predictions')]
         self.assertEqual({x['method'] for x in data},{'llm_unvalidated'})
         self.assertTrue(all(x['review_required']=='true' for x in data))
@@ -64,7 +65,7 @@ class RequiredLLMTest(unittest.TestCase):
     def test_all_failed_inference_exits_with_error(self, a,b,propose):
         with self.assertRaisesRegex(RuntimeError, 'ZERO successful Ollama'):
             run_required_llm(self.options())
-        with sqlite3.connect(self.store) as con:
+        with closing(sqlite3.connect(self.store)) as con:
             cnt = con.execute("SELECT COUNT(*) FROM llm_attempts WHERE status='failed'").fetchone()[0]
         self.assertEqual(cnt,2)
 
