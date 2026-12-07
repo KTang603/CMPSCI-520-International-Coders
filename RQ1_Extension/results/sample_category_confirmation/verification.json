@@ -1,0 +1,8 @@
+{
+  "source": "raw_sqlite",
+  "scopes": 15,
+  "metrics_matched": 175,
+  "undefined_metric_conventions": 20,
+  "metrics_checked": 195,
+  "all_match": true
+}

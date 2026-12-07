@@ -1,0 +1,55 @@
+Opening /var/folders/2h/m6pytrbx3qnfm78ntqzhv7780000gn/T/tmpkfbu96lz/documentation.sqlite read-only...
+Auditing dataset tables...
+Grouping all content hashes (exact byte identity)...
+Exporting repository metadata and classification inputs...
+Exporting exact hash-to-repository placements (gzip)...
+{
+  "generated_at_utc": "2026-12-05T23:34:18.111972+00:00",
+  "scope": "All valid artifact rows from local GitSkills SQLite release",
+  "input": {
+    "db_path": "/private/var/folders/2h/m6pytrbx3qnfm78ntqzhv7780000gn/T/tmpkfbu96lz/documentation.sqlite",
+    "db_bytes": 53248,
+    "table_counts": {
+      "artifacts": 148,
+      "repos": 23,
+      "artifact_siblings": 0,
+      "mining_runs": 0
+    },
+    "empty_hash_rows": 0,
+    "empty_repo_rows": 0,
+    "dedup_primary_rows": 114,
+    "dedup_representatives_match_unique_hashes": false,
+    "total_artifacts_match_valid_occurrences": true
+  },
+  "metrics": {
+    "unique_hashes": 143,
+    "file_occurrences": 148,
+    "placements": 143,
+    "extra_placements": 0,
+    "multi_repo_hashes": 0,
+    "maximum_repo_count": 1,
+    "gini_extra_placements": 0.0,
+    "gini_repo_placements": 0.0,
+    "fraction_reused_across_repositories": 0.0,
+    "duplicate_occurrences_beyond_first": 5,
+    "duplicate_file_fraction": 0.033783783783783786,
+    "top_1pct_share_of_extra_placements": 0
+  },
+  "figures": [
+    "matplotlib unavailable: CSV figures remain reproducible"
+  ],
+  "classification": {
+    "labels_provided": false,
+    "labeled_repositories_in_file": 0,
+    "labeled_repositories_in_dataset": 0,
+    "repository_label_coverage": 0.0,
+    "status": "awaiting validated repository labels"
+  },
+  "limitations": [
+    "Exact-content (git blob SHA) matching, not semantic similarity",
+    "Additional placements are not proven copy events or copying direction",
+    "Snapshot does not cover every public GitHub repository",
+    "Repository types require a separate validated classification step"
+  ]
+}
+Outputs: /Users/arabeea/Documents/Masters/CS520/CMPSCI-520-International-Coders/RQ1/results/sample_category_confirmation/documentation

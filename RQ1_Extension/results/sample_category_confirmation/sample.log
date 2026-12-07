@@ -1,0 +1,55 @@
+Opening /var/folders/2h/m6pytrbx3qnfm78ntqzhv7780000gn/T/tmpkfbu96lz/sample.sqlite read-only...
+Auditing dataset tables...
+Grouping all content hashes (exact byte identity)...
+Exporting repository metadata and classification inputs...
+Exporting exact hash-to-repository placements (gzip)...
+{
+  "generated_at_utc": "2026-12-05T23:34:17.818682+00:00",
+  "scope": "All valid artifact rows from local GitSkills SQLite release",
+  "input": {
+    "db_path": "/private/var/folders/2h/m6pytrbx3qnfm78ntqzhv7780000gn/T/tmpkfbu96lz/sample.sqlite",
+    "db_bytes": 1724416,
+    "table_counts": {
+      "artifacts": 10575,
+      "repos": 1100,
+      "artifact_siblings": 0,
+      "mining_runs": 0
+    },
+    "empty_hash_rows": 0,
+    "empty_repo_rows": 0,
+    "dedup_primary_rows": 7199,
+    "dedup_representatives_match_unique_hashes": false,
+    "total_artifacts_match_valid_occurrences": true
+  },
+  "metrics": {
+    "unique_hashes": 9505,
+    "file_occurrences": 10575,
+    "placements": 9647,
+    "extra_placements": 142,
+    "multi_repo_hashes": 113,
+    "maximum_repo_count": 5,
+    "gini_extra_placements": 0.9901830763645524,
+    "gini_repo_placements": 0.01457510074051689,
+    "fraction_reused_across_repositories": 0.011888479747501315,
+    "duplicate_occurrences_beyond_first": 1070,
+    "duplicate_file_fraction": 0.10118203309692671,
+    "top_1pct_share_of_extra_placements": 0.8802816901408451
+  },
+  "figures": [
+    "matplotlib unavailable: CSV figures remain reproducible"
+  ],
+  "classification": {
+    "labels_provided": true,
+    "labeled_repositories_in_file": 1100,
+    "labeled_repositories_in_dataset": 1100,
+    "repository_label_coverage": 1.0,
+    "status": "category comparisons generated"
+  },
+  "limitations": [
+    "Exact-content (git blob SHA) matching, not semantic similarity",
+    "Additional placements are not proven copy events or copying direction",
+    "Snapshot does not cover every public GitHub repository",
+    "Repository types require a separate validated classification step"
+  ]
+}
+Outputs: /Users/arabeea/Documents/Masters/CS520/CMPSCI-520-International-Coders/RQ1/results/sample_category_confirmation/sample
