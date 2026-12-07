@@ -1,0 +1,15 @@
+category,unique_hashes,reused_hashes_within_category,repo_placements,extra_placements_within_category
+agent_skill_collection,2861,59,2932,71
+application,2198,2,2200,2
+catalog_collection,404,0,404,0
+dataset,14,0,14,0
+developer_tool,1252,4,1256,4
+documentation,143,0,143,0
+education_tutorial,199,0,199,0
+infrastructure_config,551,3,554,3
+library_framework,514,0,514,0
+other,54,0,54,0
+personal_portfolio,40,0,40,0
+plugin_extension,841,0,841,0
+research,73,0,73,0
+template_scaffold,423,0,423,0

@@ -1,0 +1,39 @@
+{
+  "sample_repositories": 1100,
+  "matched_exactly": 1100,
+  "category_counts": {
+    "agent_skill_collection": 216,
+    "application": 277,
+    "documentation": 23,
+    "plugin_extension": 132,
+    "library_framework": 97,
+    "infrastructure_config": 81,
+    "research": 13,
+    "catalog_collection": 23,
+    "developer_tool": 127,
+    "education_tutorial": 44,
+    "template_scaffold": 43,
+    "personal_portfolio": 11,
+    "dataset": 5,
+    "other": 8
+  },
+  "sensitivity_excluded": [
+    "Ensea-upb/compass-v2",
+    "LXZ56156/repo-20260224-031312",
+    "Nkluge-correa/smolagent",
+    "Orion8617/Tuner-Pro",
+    "TonyHopland/Ild",
+    "dechiad1/portfolio-analytics",
+    "voltageStudiosOfficial/sparky-worker"
+  ],
+  "full_repository_names": 282200,
+  "full_placements": 3127142,
+  "full_artifacts": 3797117,
+  "full_metrics_reproduced": true,
+  "all_sample_repo_aggregates_match": true,
+  "seed": 42,
+  "rarefaction_size": 50,
+  "rarefaction_draws": 500,
+  "annotation_sha256": "161f318e6b8e4cd275a8a7db9a446b805e7492c54ebd5e245676853dae6fe084",
+  "interval_note": "Approximate repository delete-one jackknife; t critical value if scipy installed; not design-valid for a selected/nonrandom sample. Zero-variance or undefined intervals left blank."
+}

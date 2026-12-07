@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-12-05T23:48:39.839587+00:00",
+  "scope": "All valid artifact rows from local GitSkills SQLite release",
+  "input": {
+    "db_path": "/Users/arabeea/Documents/Masters/CS520/CMPSCI-520-International-Coders/data/raw/agent_skills_release.db",
+    "db_bytes": 44388249600,
+    "table_counts": {
+      "artifacts": 3797117,
+      "repos": 282200,
+      "artifact_siblings": 7264865,
+      "mining_runs": 7
+    },
+    "empty_hash_rows": 0,
+    "empty_repo_rows": 0,
+    "dedup_primary_rows": 1877981,
+    "dedup_representatives_match_unique_hashes": true,
+    "total_artifacts_match_valid_occurrences": true
+  },
+  "metrics": {
+    "unique_hashes": 1877981,
+    "file_occurrences": 3797117,
+    "placements": 3127142,
+    "extra_placements": 1249161,
+    "multi_repo_hashes": 306088,
+    "maximum_repo_count": 951,
+    "gini_extra_placements": 0.9430340491233182,
+    "gini_repo_placements": 0.3767022270932799,
+    "fraction_reused_across_repositories": 0.16298780445595562,
+    "duplicate_occurrences_beyond_first": 1919136,
+    "duplicate_file_fraction": 0.5054192430730999,
+    "top_1pct_share_of_extra_placements": 0.5194510555484841
+  },
+  "figures": [
+    "reuse_distribution.png",
+    "lorenz_curve.png"
+  ],
+  "classification": {
+    "labels_provided": false,
+    "labeled_repositories_in_file": 0,
+    "labeled_repositories_in_dataset": 0,
+    "repository_label_coverage": 0.0,
+    "status": "awaiting validated repository labels"
+  },
+  "limitations": [
+    "Exact-content (git blob SHA) matching, not semantic similarity",
+    "Additional placements are not proven copy events or copying direction",
+    "Snapshot does not cover every public GitHub repository",
+    "Repository types require a separate validated classification step"
+  ]
+}

@@ -1,0 +1,16 @@
+category,unique_contents_present,content_hashes_in_2plus_repositories,fraction_content_reused_within_category,total_distinct_repository_content_placements,gini_reuse_concentration
+agent_skill_collection,3817,10,0.0026198585276395073,3829,0.00312686170574894
+application,951,2,0.002103049421661409,953,0.0020942223516859926
+catalog_collection,52,0,0.0,52,0.0
+dataset,1,0,0.0,1,0.0
+developer_tool,535,0,0.0,535,0.0
+documentation,70,0,0.0,70,0.0
+education_tutorial,29,0,0.0,29,0.0
+infrastructure_config,120,2,0.016666666666666666,122,0.01612021857923507
+library_framework,474,0,0.0,474,0.0
+other,40,0,0.0,40,0.0
+personal_portfolio,93,0,0.0,93,0.0
+plugin_extension,48,0,0.0,48,0.0
+research,58,0,0.0,58,0.0
+template_scaffold,62,0,0.0,62,0.0
+unknown,921,6,0.006514657980456026,927,0.006430325838314266

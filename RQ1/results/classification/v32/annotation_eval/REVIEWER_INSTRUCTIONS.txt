@@ -1,0 +1,43 @@
+﻿GITSKILLS V3.2 — HUMAN ANNOTATION INSTRUCTIONS
+
+Objective:
+Classify the primary purpose of each GitHub repository.
+
+BEFORE STARTING:
+1. Read repository_classifier\v2_docs\TAXONOMY.md
+2. Read repository_classifier\v2_docs\ANNOTATION_GUIDE.md
+3. Use the taxonomy exactly as written. Do not create new categories.
+
+FOR EACH REPOSITORY:
+1. Inspect its repository name and description.
+2. Examine available topics, README and root files.
+3. Examine the skill-related evidence and repository artifact features.
+4. Assign exactly one primary-purpose category.
+5. Use unknown when evidence is insufficient or conflicting.
+6. Use other only when there is sufficient evidence of a purpose outside the taxonomy.
+
+IMPORTANT:
+- Do not guess based on repository names alone.
+- The presence of SKILL.md files does not automatically mean agent_skill_collection.
+- Do not discuss individual repository labels with the other reviewer.
+- Do not look at model predictions.
+- Do not modify repository IDs or sample IDs.
+- Keep reviewer labels independent.
+
+ANNOTATION FIELDS:
+Reviewer 1: fill reviewer_1_label only. Reviewer 2: fill reviewer_2_label only.
+Your assigned taxonomy category.
+
+reviewer_notes:
+Brief explanation of the evidence supporting your decision.
+
+evidence_sufficient:
+yes or no.
+
+ambiguity_flag:
+yes or no.
+
+Do not fill adjudicated_label. That will be completed after both reviewers submit their work.
+
+Return the completed CSV without changing its filename or column structure.
+

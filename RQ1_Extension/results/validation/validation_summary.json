@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-11-03T16:48:01.976180+00:00",
+  "all_export_consistency_checks_pass": true,
+  "checks": {
+    "unique content counts": {
+      "passed": true,
+      "actual": 1877981,
+      "expected": 1877981
+    },
+    "distinct repo placements": {
+      "passed": true,
+      "actual": 3127142,
+      "expected": 3127142
+    },
+    "extra repo placements": {
+      "passed": true,
+      "actual": 1249161,
+      "expected": 1249161
+    },
+    "cross-repo reused hashes": {
+      "passed": true,
+      "actual": 306088,
+      "expected": 306088
+    },
+    "maximum repo count": {
+      "passed": true,
+      "actual": 951,
+      "expected": 951
+    },
+    "top 1% extra placement share": {
+      "passed": true,
+      "actual": 0.5194510555484841,
+      "expected": 0.5194510555484841
+    },
+    "all contents exported": {
+      "passed": true,
+      "actual": 1877981,
+      "expected": 1877981
+    },
+    "occurrences exported": {
+      "passed": true,
+      "actual": 3797117,
+      "expected": 3797117
+    },
+    "content hashes sorted uniquely": {
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    "top 100 list": {
+      "passed": true,
+      "actual": "100 rows",
+      "expected": "100 rows"
+    },
+    "placement group matches content counts": {
+      "passed": true,
+      "actual": "0 rows",
+      "expected": "0 rows"
+    },
+    "placement export rows": {
+      "passed": true,
+      "actual": 3127142,
+      "expected": 3127142
+    },
+    "placement file occurrence totals": {
+      "passed": true,
+      "actual": 3797117,
+      "expected": 3797117
+    },
+    "placement hash groups": {
+      "passed": true,
+      "actual": 1877981,
+      "expected": 1877981
+    },
+    "manual candidates found in placement export": {
+      "passed": true,
+      "actual": 105,
+      "expected": 105
+    }
+  },
+  "manual_candidate_occurrences": 105,
+  "manual_candidate_distinct_contents": 55,
+  "actual_artifact_rows_located": 105,
+  "git_blob_hash_matches": 31,
+  "git_blob_hash_mismatches": 0,
+  "content_not_checkable": 74,
+  "human_review_rows_completed": 0,
+  "human_review_complete": false,
+  "note": "Git hash matching confirms exact bytes, not copying direction or skill quality. Human review is required to screen boilerplate and confirm a valid skill."
+}

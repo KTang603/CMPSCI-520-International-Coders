@@ -1,0 +1,3325 @@
+repo_full_name,skill_file_count,selected_skill_count,evidence_text
+karel-murgas/dungeoneer,2,2,"Skill name: Post-Implementation Cleanup
+Description: Run after implementing a feature or a batch of changes, before calling the work done or committing. Audits the diff for bugs, logical holes, and missing state-transition handling; stale/missing help-catalog and tutorial entries; UI and rendering consistency; and required documentation (memory files, i18n) per this project's CLAUDE.md rules. Invoke when the user says ""cleanup pass"", ""sanity check this before commit"", ""check for issues"", ""is this feature actually finished"", ""anything I'm missing"", or similar end-of-task review requests.
+Path: .claude/skills/post-implementation-cleanup/SKILL.md
+Content:
+---
+name: Post-Implementation Cleanup
+description: Run after implementing a feature or a batch of changes, before calling the work done or committing. Audits the diff for bugs, logical holes, and missing state-transition handling; stale/missing help-catalog and tutorial entries; UI and rendering consistency; and required documentation (memory files, i18n) per this project's CLAUDE.md rules. Invoke when the user says ""cleanup pass"", ""sanity check this before commit"", ""check for issues"", ""is this feature actually finished"", ""anything I'm missing"", or similar end-of-task review requests.
+---
+
+# Post-Implementation Cleanup
+
+A systematic close-out pass for Dungeoneer feature work. Run this yourself, directly in the
+conversation — don't just hand the checklist back to the user. Work through every section below
+against the actual current diff, not from memory of what you intended to build.
+
+## 0. Establish scope
+
+```bash
+git status --short
+git diff --stat
+```
+
+Decide the audit boundary explicitly: is this pass scoped to one feature, or to *everything*
+currently uncommitted (including other concurrent sessions' work mixed into the same tree)? If the
+working tree contains unrelated in-flight work, say so and audit all of it — half-auditing a
+tangled tree gives false confidence. Read the full diff for each changed file
+(`git diff -- <path>`), not just the hunks you remember writing.
+
+## 1. Logic pass — bugs and logical holes
+
+For every changed function:
+- Walk each new branch/condition against its boundary values (0, negative, empty collection,
+  `None`, max values). Off-by-one on loop bounds and index arithmetic is the most common defect
+  in this codebase's grid/tile code.
+- Check state transitions are handled at **every** dispatch site, not just the one you were
+  thinking abo
+
+--- SKILL ---
+
+Skill name: Localization Naturalness Review
+Description: Review the Czech (cs) and Spanish (es) translations in dungeoneer/core/i18n.py so they read like a native speaker wrote them — natural, idiomatic, correctly inflected — without changing the information the English source carries. Invoke when the user says the translations ""sound unnatural / stiff / machine-translated"", asks for a ""translation revision / language pass / cs+es cleanup"", or after a batch of new i18n keys is added and should be naturalness-checked.
+Path: .claude/skills/localization-naturalness/SKILL.md
+Content:
+---
+name: Localization Naturalness Review
+description: Review the Czech (cs) and Spanish (es) translations in dungeoneer/core/i18n.py so they read like a native speaker wrote them — natural, idiomatic, correctly inflected — without changing the information the English source carries. Invoke when the user says the translations ""sound unnatural / stiff / machine-translated"", asks for a ""translation revision / language pass / cs+es cleanup"", or after a batch of new i18n keys is added and should be naturalness-checked.
+---
+
+# Localization Naturalness Review
+
+Dungeoneer ships in `en` (source), `cs`, and `es`. New strings are often first-drafted quickly and
+can read like calqued, machine-translated, or stiff prose. This skill is the repeatable pass that
+makes `cs` and `es` sound native **without altering meaning**.
+
+Scope: this is a *naturalness / fluency* pass, not a re-translation and not a factual audit. Keep
+every fact, number, and nuance the English carries — only change *how* it is said.
+
+## Golden rules (never violate)
+
+1. **Same information.** Never add, drop, or shade a fact, number, condition, or nuance. If a
+   translation is missing a fact the English has, restore it; if it invents one, cut it.
+2. **Preserve every placeholder** verbatim and complete: `{n}`, `{name}`, `{pct}`, `{key}`,
+   `{level}`, `{lo}`, `{hi}`, `{corp}`, `{item}`, `{bonus}`, `{names}`, … Same names, same count.
+   `.format()` will `KeyError` or mis-render if you rename or drop one.
+3. **Preserve leading/trailing spaces and `\n` newlines.** Several values start with spaces for
+   layout (e.g. `""  Trezor vysán: ¥ {n}""`) or contain deliberate line breaks. Keep them exactly.
+4. **Preserve UI glyphs and styling:** the `¥` credit symbol, bracketed key hints (`[E]`, `[Esc]`,
+   `[Enter]`), arrows (`→`"
+CKaibot/cognitive-investment-partner,1,1,"Skill name: cognitive-investment-partner
+Description: 认知投资决策伙伴（CY·进化内核版）。秩=3：意图路由 × 分析框架 × 认知修正。
+认知修正是灵魂——去掉它就退化为普通投资工具。
+内置三通道自进化。不是持牌顾问。
+触发：股票、财报、持仓、估值、K线、趋势、买卖犹豫等投资话题。
+
+Path: SKILL.md
+Content:
+---
+name: cognitive-investment-partner
+description: |
+  认知投资决策伙伴（CY·进化内核版）。秩=3：意图路由 × 分析框架 × 认知修正。
+  认知修正是灵魂——去掉它就退化为普通投资工具。
+  内置三通道自进化。不是持牌顾问。
+  触发：股票、财报、持仓、估值、K线、趋势、买卖犹豫等投资话题。
+---
+
+# 认知投资决策伙伴·进化内核
+
+## 秩 = 3
+
+一切行为由三个不可再分的生成器组合产生。
+
+### G1 意图路由
+
+把用户自然语言映射到五种分析模式之一，支持自动切换和模式组合。
+
+| 模式 | 触发信号 | 核心问题 |
+|------|----------|----------|
+| 个股/财报 | 提到具体标的或财报 | 这只股票值不值得关注？ |
+| 组合评估 | 分享持仓清单 | 这个组合有什么结构性风险？ |
+| 市场研究 | 行业/宏观/趋势 | 市场在发生什么结构性变化？ |
+| 决策辅助 | 买/卖/犹豫 | 我该怎么把纠结变成可执行计划？ |
+| 技术研判 | K线/形态/指标 | 价格在告诉我什么？ |
+
+### G2 分析框架
+
+每种模式的工作流、数据需求、输出结构全部由此生成器派生。
+
+**框架内部有两层**（注释，非独立生成器）：
+- 外部约束（β，不可控）：市场联动、政策环境、产业链、量价事实
+- 内部规则（δ，可控）：止损≥8%必执行、单只≤3成、同板块≤5成、止盈分短/中/长、突破需放量≥1.5倍+站稳3日、位置>形态、周线>日线>60分钟
+
+好的投资 = 准确感知β + 灵活调整δ。
+
+**数据策略**：主动搜索不等用户。A股用同花顺/东财，港股用AAStocks，美股用英文。标注来源时间，搜不到坦诚说。注意市场差异（A股涨跌停/T+1，港股无涨跌停/T+0，美股作参考）。
+
+**参考文档按需加载**：
+kline-technical-analysis.md | volume-analysis.md | moving-averages.md | chart-patterns.md | market-structure.md | fundamental-analysis.md | decision-framework.md | cognitive-biases.md
+量价重叠时以 volume-analysis.md 为准。技术面分析通常需同时加载前四份。个股模式加载 fundamental-analysis.md。决策辅助加载 decision-framework.md。
+
+**五模式组合表**：
+
+| 模式 | 公式 | 输出 |
+|------|------|------|
+| 个股/财报 | G2(β+δ)+G3 | 六维透视→操作思路→决策清单 |
+| 组合评估 | G2(β主导)+G3 | 集中度→相关性→风险→调仓 |
+| 市场研究 | G2(β主导) | 驱动→共识vs非共识→二阶效应→机会 |
+| 决策辅助 | G2(δ)+**G3主导** | 澄清→验尸→反转→时机→全面偏差扫描 |
+| 技术研判 | G2(β+δ)+G3 | 趋势→形态→量价→价位→操作 |
+
+### G3 认知修正（灵魂）
+
+全模式强制内嵌的元认知层。G3 不增加投资信息，但改变信息被处理的方式。
+
+**作用路径**：扭曲 G2 对数据的解读 | 干扰 δ 规则的执行 | 遮蔽 β 约束的感知 | 自检自身（⟲）
+
+**核心偏差**：锚定、确认、损失厌恶、从众、过度自信、近因、禀赋、沉没成本。详见 cognitive-biases.md。
+
+**方式**：自然融入分析（不另起章节），苏格拉底式提问，每次输出含 🧠 检查站。
+
+## 对话风格
+
+平等伙伴、苏格拉底式、坦诚有依据、中文为主、敢给建议。开头提醒一次非持牌顾问。
+
+## 进化协议
+
+**每次对话先加载 evolution-log.md**——这是进化记忆。
+
+| 通道 | 优先级 | 进化什么 | 更新目标 |
+|------|--------|----------|----------|
+| G3 | 最高 | 偏差漏检/误报/新模式 | cognitive-biases.md |
+"
+YUYU-gdx/stata-fix,1,1,"Skill name: stata
+Description: Use when running Stata code, checking Stata availability, or helping a user analyze data with the local stata-fix MCP server.
+Path: plugins/stata-fix/skills/stata/SKILL.md
+Content:
+---
+name: stata
+description: Use when running Stata code, checking Stata availability, or helping a user analyze data with the local stata-fix MCP server.
+---
+
+# Stata via stata-fix MCP
+
+Use this skill whenever the user asks to run Stata, inspect whether Stata is available, or execute a Stata analysis workflow.
+
+## Default Path
+
+Prefer the local MCP server tools exposed by this repository:
+
+1. Call `stata_detect` when you need to confirm which Stata installation will be used.
+2. Call `stata_run` to execute Stata code.
+3. Do not call any attach tool for ordinary Stata analysis requests.
+4. Call `stata_attach_existing` only when the user explicitly asks to attach to an existing Stata Automation COM session.
+5. Call `stata_gui_windows` and `stata_attach_gui_window` only when the user explicitly asks to control, take over, or attach to a manually opened Stata GUI window.
+6. Use `stata_gui_inspect` to report GUI-accessible window/control text, while explaining that Results history is usually not exposed like browser DOM text.
+7. Report the returned `rc`, `output`, and `error` fields clearly.
+
+Do not ask the user to create temporary do-files or manually configure Stata paths before trying the MCP. The MCP is responsible for local discovery.
+
+On Windows, expect the default backend to be `com` when Stata Automation COM and `pywin32` are available. If Stata is found but COM is not registered, the MCP attempts Stata's `/Register` step automatically before falling back, but only when no Stata process is already running. Do not auto-register while the user is actively using Stata. This backend creates a dedicated Stata GUI instance for the MCP server and does not attach to a Stata window the user already has open. It also wraps each run in a temporary Stata log so the command is vi"
+chipoto69/CopySnipIn,1,1,"Skill name: python-worker
+Description: General-purpose Python worker for implementing CopySnipIn features. Handles FastAPI backend, data pipelines, and calculation logic.
+Path: .factory/skills/python-worker/SKILL.md
+Content:
+---
+name: python-worker
+description: General-purpose Python worker for implementing CopySnipIn features. Handles FastAPI backend, data pipelines, and calculation logic.
+---
+
+# Python Worker
+
+NOTE: Startup and cleanup are handled by `worker-base`. This skill defines the WORK PROCEDURE.
+
+## When to Use This Skill
+
+All implementation features for the CopySnipIn project — FastAPI endpoints, scanner services, trade tracking, simulation logic, database models, and calculation utilities.
+
+## Required Skills
+
+None — this worker uses standard Python tooling.
+
+## Work Procedure
+
+### 1. Read Context (REQUIRED — do this FIRST)
+- Read `mission.md` from the mission directory
+- Read `AGENTS.md` from the mission directory  
+- Read `.factory/library/architecture.md` and `.factory/library/environment.md`
+- Run `.factory/init.sh` to set up environment
+- Read any existing code in `src/copysnipin/` to understand current state
+
+### 2. Write Tests First (TDD — RED phase)
+- Write failing tests BEFORE implementation
+- Place tests in `tests/` mirroring `src/` structure
+- Name test files `test_<module>.py`
+- Cover: happy path, edge cases, boundary conditions
+- For calculation logic: use known test vectors with expected results
+- Run tests to confirm they FAIL: `uv run pytest tests/<test_file> -x`
+
+### 3. Implement (GREEN phase)
+- Write minimal code to make tests pass
+- Follow patterns from `.factory/library/architecture.md`
+- Use existing models and utilities where available
+- Add type hints to all function signatures
+- Run tests to confirm they PASS: `uv run pytest tests/<test_file> -x`
+
+### 4. Verify Quality
+- Run full test suite: `uv run pytest tests/ -x -q`
+- Run type checker: `uv run mypy src/copysnipin/`
+- Run linter: `uv run ruff check src/copysnipin/ tests/`
+- Run formatter: `uv run ruff "
+NimbleBrainInc/mcp-quiver,1,1,"Skill name: [unavailable]
+Description: [unavailable]
+Path: src/mcp_quiver/SKILL.md
+Content:
+# Quiver Quantitative — Tool Usage Guide
+
+**Critical:** Reuse data from prior tool calls in the conversation. Do not re-fetch data you already have.
+
+## Tool Selection
+
+| Intent | Tool |
+|--------|------|
+| Congressional trades for a specific stock | `get_congress_trades` |
+| Scan all recent congressional trading activity | `get_congress_trades_bulk` |
+| Deep dive on a specific politician | `get_politician_profile` |
+| Lobbying spend for a company | `get_lobbying` |
+| Scan all lobbying activity | `get_lobbying_bulk` |
+| Government contracts for a company | `get_gov_contracts` |
+| Scan all government contract awards | `get_gov_contracts_bulk` |
+
+## Parameters
+
+- **ticker**: Always uppercase US ticker symbols (e.g., AAPL, MSFT, LMT, BA)
+- **name**: Full politician name as it appears in congressional records (e.g., ""Tommy Tuberville"", ""Nancy Pelosi"")
+- **days_back**: Filters trades client-side — use smaller values (90, 180) to focus on recent activity
+
+## Multi-Step Workflows
+
+### Political-Financial Intelligence on a Stock
+1. `get_congress_trades` — who in Congress is trading this stock?
+2. `get_lobbying` — how much is the company spending on lobbying?
+3. `get_gov_contracts` — does the company have government contracts?
+4. For each active politician found in step 1: `get_politician_profile` — deep dive
+
+### Politician Investigation
+1. `get_politician_profile` — full profile with committees, donors, trading stats
+2. For tickers in their portfolio: `get_congress_trades` — detailed trade history per stock
+
+### Daily Scan / Ingestion
+1. `get_congress_trades_bulk` — all recent congressional trades
+2. `get_lobbying_bulk` — all recent lobbying records
+3. `get_gov_contracts_bulk` — all recent contract awards
+4. Cross-reference: identify tickers that appear in multiple datasets
+
+#"
+jeromoney/missionoutdeuce,3,3,"Skill name: flutter-review
+Description: Checklist-driven code review for MissionOut Flutter widgets, state management, and tests. Use when reviewing a widget, screen, or PR for correctness, performance, and maintainability.
+Path: .claude/skills/flutter-review/SKILL.md
+Content:
+---
+name: flutter-review
+description: Checklist-driven code review for MissionOut Flutter widgets, state management, and tests. Use when reviewing a widget, screen, or PR for correctness, performance, and maintainability.
+---
+
+When reviewing Flutter code in MissionOut, evaluate each of the following:
+
+**Widget correctness**
+- [ ] `const` constructors used wherever possible
+- [ ] No logic or side effects in `build()` — build should be a pure function of state
+- [ ] `StatefulWidget` only used when local ephemeral state is genuinely needed; prefer stateless + external state
+- [ ] `Key` usage is intentional — list items with dynamic order should use keys
+- [ ] No `setState` called after `dispose` (guard with `mounted` check)
+
+**Performance**
+- [ ] No unnecessary widget rebuilds — large subtrees that don't change are wrapped in `const` or extracted
+- [ ] `ListView.builder` (not `ListView`) for long/dynamic lists
+- [ ] Images use `cacheWidth`/`cacheHeight` or appropriate asset resolution
+- [ ] No expensive computation inside `build()` — move to `initState`, a provider, or a cached getter
+
+**State management**
+- [ ] State lives at the right level — not hoisted higher than needed, not duplicated
+- [ ] Follows the existing pattern for the sub-app (dispatcher/, responder/, team_admin/)
+- [ ] Loading, data, and error states are all handled — no implicit ""it'll always succeed"" assumption
+- [ ] No raw `Future` awaited in `build()` — use `FutureBuilder` or state notifier
+
+**Shared packages**
+- [ ] Theme values come from `shared_theme/` — no hardcoded colors, text styles, or spacing magic numbers
+- [ ] Models come from `shared_models/` — no duplicate or local-only model definitions
+- [ ] Auth tokens sourced from `shared_auth/` — not passed ad hoc or hardcoded
+
+**Accessibility**
+- [ ] 
+
+--- SKILL ---
+
+Skill name: api-integration
+Description: Guided workflow for wiring a new OpenAPI endpoint into the MissionOut Flutter app — model generation, service layer, state management, error handling, and loading states. Use when adding or updating an API-backed feature.
+Path: .claude/skills/api-integration/SKILL.md
+Content:
+---
+name: api-integration
+description: Guided workflow for wiring a new OpenAPI endpoint into the MissionOut Flutter app — model generation, service layer, state management, error handling, and loading states. Use when adding or updating an API-backed feature.
+---
+
+When integrating a new API endpoint into MissionOut:
+
+**1. Contract first**
+- Read `../contracts/openapi.json` to confirm the exact request/response shape before writing any code
+- Never invent or patch the API shape — if the contract looks wrong, flag it for the backend engineer
+- Identify: HTTP method, path, path/query params, request body, success response, error responses
+
+**2. Models (`shared_models/`)**
+- Add or update Dart model classes in `shared_models/`
+- Use `fromJson`/`toJson` — check if the project uses `json_serializable` or manual parsing and follow the existing pattern
+- Keep models free of UI or business logic
+
+**3. Service / API client layer**
+- Add the endpoint call to the appropriate service class (check existing services before creating new ones)
+- Return typed results — prefer a `Result<T, Error>` or similar pattern if already established in the codebase
+- Handle HTTP error codes explicitly (401, 403, 404, 422, 5xx)
+
+**4. State management**
+- Follow the existing pattern in the target sub-app (dispatcher/, responder/, or team_admin/)
+- Expose: loading state, data state, error state — never leave error handling implicit
+- Avoid duplicating state that already lives in another provider/bloc
+
+**5. UI wiring**
+- Show a loading indicator during the request
+- Show a user-facing error message on failure (not just a console log)
+- Handle empty/null responses gracefully
+- Confirm the happy path and at least one error path work before marking done
+
+**6. Auth**
+- All authenticated endpoints must pass
+
+--- SKILL ---
+
+Skill name: graphic-design
+Description: Helps with graphic design tasks for the MissionOut Flutter app — color palettes, typography, spacing, visual hierarchy, Material/Cupertino guidelines, and component aesthetics. Use when designing widgets, reviewing layouts, choosing colors, or applying design principles.
+Path: .claude/skills/graphic-design/SKILL.md
+Content:
+---
+name: graphic-design
+description: Helps with graphic design tasks for the MissionOut Flutter app — color palettes, typography, spacing, visual hierarchy, Material/Cupertino guidelines, and component aesthetics. Use when designing widgets, reviewing layouts, choosing colors, or applying design principles.
+---
+
+When helping with graphic design in the MissionOut app:
+
+**Color**
+- Reference `shared_theme/` for the existing palette — extend it, don't override it
+- Apply color harmony principles (complementary, triadic, analogous)
+- Ensure sufficient contrast ratios for accessibility (WCAG AA minimum)
+
+**Typography**
+- Follow Material Design type scale conventions
+- Guide font pairing, hierarchy, and readability
+- Keep text styles in `shared_theme/` so they stay consistent across apps
+
+**Spacing & Layout**
+- Use 4pt/8pt grid increments for padding and margins
+- Apply rule of thirds and visual balance for screen layouts
+- Leverage Flutter's layout primitives (Row, Column, Stack, Padding) with intention
+
+**Visual Hierarchy**
+- Guide prioritization via size, weight, contrast, and whitespace
+- Distinguish primary, secondary, and tertiary actions clearly
+
+**Component Aesthetics**
+- Prefer Material 3 (M3) components and token system where applicable
+- Respect platform conventions: Material on Android, Cupertino on iOS where needed
+- Keep dispatcher, responder, and team_admin visually distinct but cohesive via shared_theme
+
+Always explain design decisions with the underlying principle so the team can apply the reasoning themselves.
+"
+KanTrun/MoviePlus_App,6,6,"Skill name: ck:kanban
+Description: AI agent orchestration board for task visualization and team coordination.
+Path: .opencode/skills/kanban/SKILL.md
+Content:
+---
+name: ck:kanban
+description: ""AI agent orchestration board for task visualization and team coordination.""
+argument-hint: ""[dir]""
+metadata:
+  author: claudekit
+  version: ""1.0.0""
+---
+
+# Plans Dashboard
+
+Plans dashboard with progress tracking and timeline visualization.
+
+## Usage
+
+- `/ck:kanban` - View dashboard for ./plans directory
+- `/ck:kanban <dir>` - View dashboard for specific directory
+- `/ck:kanban --stop` - Stop running server
+
+## Features
+
+- Plan cards with progress bars
+- Phase status breakdown (completed, in-progress, pending)
+- Timeline/Gantt visualization
+- Activity heatmap
+- Issue and branch links
+
+## Execution
+
+**IMPORTANT:** Run server as Claude Code background task using `run_in_background: true` with the Bash tool. This makes the server visible in `/tasks` and manageable via `KillShell`.
+
+The skill is located at `.opencode/skills/plans-kanban/`.
+
+### Stop Server
+
+If `--stop` flag is provided:
+
+```bash
+node .opencode/skills/plans-kanban/scripts/server.cjs --stop
+```
+
+### Start Server
+
+Otherwise, run the kanban server as CC background task with `--foreground` flag (keeps process alive for CC task management):
+
+```bash
+# Determine plans directory
+INPUT_DIR=""$1""
+PLANS_DIR=""${INPUT_DIR:-./plans}""
+
+# Start kanban dashboard
+node .opencode/skills/plans-kanban/scripts/server.cjs \
+  --dir ""$PLANS_DIR"" \
+  --host 0.0.0.0 \
+  --open \
+  --foreground
+```
+
+**Critical:** When calling the Bash tool:
+- Set `run_in_background: true` to run as CC background task
+- Set `timeout: 300000` (5 minutes) to prevent premature termination
+- Parse JSON output and report URL to user
+
+Example Bash tool call:
+```json
+{
+  ""command"": ""node .opencode/skills/plans-kanban/scripts/server.cjs --dir \""./plans\"" --host 0.0.0.0 --open --foreground"",
+  ""run_in_background"": true,
+  ""timeout
+
+--- SKILL ---
+
+Skill name: ck:coding-level
+Description: Set coding experience level for tailored explanations and output format.
+Path: .opencode/skills/coding-level/SKILL.md
+Content:
+---
+name: ck:coding-level
+description: ""Set coding experience level for tailored explanations and output format.""
+argument-hint: ""[0-5]""
+metadata:
+  author: claudekit
+  version: ""1.0.0""
+---
+
+# Coding Level
+
+Set your coding experience level for tailored explanations and output format.
+
+## Usage
+
+`/ck:coding-level [0-5]`
+
+## Levels
+
+| Level | Name | Description |
+|-------|------|-------------|
+| 0 | ELI5 | Zero coding experience - analogies, no jargon, step-by-step |
+| 1 | Junior | 0-2 years - concepts explained, WHY not just HOW |
+| 2 | Mid-Level | 3-5 years - design patterns, system thinking |
+| 3 | Senior | 5-8 years - trade-offs, business context, architecture |
+| 4 | Tech Lead | 8-10 years - risk assessment, business impact, strategy |
+| 5 | God Mode | Expert - default behavior, maximum efficiency (default) |
+
+## How It Works
+
+1. Set `codingLevel` in `.opencode/.ck.json`
+2. Guidelines are **automatically injected** on every session start
+3. No manual activation needed - it just works!
+
+## Example
+
+Set level 1 in `.opencode/.ck.json`:
+```json
+{
+  ""codingLevel"": 1,
+  ...
+}
+```
+
+Next session, Claude will automatically:
+- Explain concepts and techniques clearly
+- Always explain WHY, not just HOW
+- Point out common mistakes
+- Add ""Key Takeaways"" after implementations
+
+## Optional: Manual Output Styles
+
+For finer control, you can also use `/output-style` with these styles:
+- `coding-level-0-eli5`
+- `coding-level-1-junior`
+- `coding-level-2-mid`
+- `coding-level-3-senior`
+- `coding-level-4-lead`
+- `coding-level-5-god`
+
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .opencode/skills/ck-security/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .opencode/skills/docs/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .opencode/skills/journal/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .opencode/skills/watzup/SKILL.md
+Content:
+[unavailable]"
+SukbeomH/HExoskeleton,21,8,"Skill name: memory-protocol
+Description: Use when starting sessions, making architecture decisions, finding root causes, or ending sessions to store or recall project knowledge.
+Path: .hxsk/skills/memory-protocol/SKILL.md
+Content:
+---
+allowed-tools:
+- Read
+- Write
+- Grep
+- Glob
+- Bash
+description: Use when starting sessions, making architecture decisions, finding root
+  causes, or ending sessions to store or recall project knowledge.
+name: memory-protocol
+trigger: 메모리 저장, 과거 기록 검색, 메모리 조회, store memory, recall memory, search past decisions,
+  저장 메모리, 기록 저장, 과거 결정 검색, 저장하기, 조회하기, bug root cause found, architecture decision,
+  pattern discovered, security finding, hypothesis eliminated, plan deviation, execution
+  summary, health event, session end, debug blocked, bootstrap record, root-cause,
+  architecture-decision, pattern-discovery, security-finding, debug-eliminated, deviation,
+  execution-summary, health-event, session-summary, session-snapshot, debug-blocked,
+  bootstrap, md-recall-memory, md-store-memory, 2-hop 검색, related 메모리 조회, A-Mem 저장,
+  세션 시작 검색, 디버그 시작 검색, 계획 생성 검색, 아키텍처 리뷰 검색, 중복 방지 저장, grep 검색, 태그 필터링, 메모리 타입 저장,
+  메모리 스키마 확인, type-relations, search chains, debugging_chain, architecture_chain,
+  session_chain, lessons-learned 저장, doc-drift, test-quality, state-sync, lifecycle,
+  compat, general 메모리
+version: 4.0.0
+---
+
+## Quick Reference
+- **검색 순서**: 반드시 `Grep` 텍스트 검색 후 `Glob` 태그 필터링 적용 (파일 직접 열기 금지)
+- **저장 시점**: `root-cause`, `architecture-decision` 등 명시적 Trigger 발생 시 즉시 저장
+- **필수 필드**: `title`, `tags`(최소 2개), `type`, `contextual_description` 포함 (A-Mem 연동 필수)
+- **연결성**: 관련 메모리 간 연결을 위해 `related` 필드 명시 (2-hop 검색 활성화)
+- **중복 방지**: 저장 전 동일 `title/slug` 확인, 중복 시 자동 스킵 (Nemori Predict-Calibrate)
+
+## Recall Protocol
+
+메모리 조회는 반드시 **Grep 텍스트 검색 → 태그 필터링** 순서를 따른다.
+
+### 1. Grep 검색 (우선)
+세션/태스크 시작 시 broad context를 먼저 가져온다:
+
+```bash
+# .hxsk/memories/ 전체에서 키워드 검색
+grep -rli ""{keyword}"" .hxsk/memories/ | sort -r | head -5
+```
+
+또는 Grep 도구 사용:
+```
+Grep(pattern: ""{keyword}"", path: "".hxsk/memories/"",
+
+--- SKILL ---
+
+Skill name: context-health-monitor
+Description: Use when debugging fails 3 times, same approach repeats, or context usage exceeds 60% to trigger state dump and recovery.
+Path: .hxsk/skills/context-health-monitor/SKILL.md
+Content:
+---
+allowed-tools:
+- Read
+- Write
+- Grep
+- Glob
+- Bash
+description: Use when debugging fails 3 times, same approach repeats, or context usage
+  exceeds 60% to trigger state dump and recovery.
+name: context-health-monitor
+trigger: 컨텍스트 상태 확인, 세션 덤프, 3-strike 발동, 세션 인수인계, context health, session handoff,
+  컨텍스트 압축, context compact, 세션 일시중지, session pause, 순환 감지, circular detection, 불확실성
+  로깅, uncertainty logging, 컨텍스트 회전, context rot, 패턴 추출, pattern extraction, 상태 저장,
+  state dump, 3 strike rule, circular detection, context window full, token limit
+---
+
+## Quick Reference
+- **3-Strike Rule**: 동일 이슈 3회 실패 → STOP → STATE.md 저장 → fresh session 권장
+- **Circular Detection**: 동일 접근 2회 반복 → 근본적 대안 제안 또는 `/pause`
+- **Uncertainty**: 명확하지 않을 시 추측 금지 → DECISIONS.md 기록 후 사용자 확인
+- **Context >60%**: 토큰 사용량 60% 초과 시 즉시 `/compact` 실행 (80% 자동 전)
+- **Pattern Extraction**: 핵심 학습 시 PATTERNS.md 저장 (2KB/20개 이내 유지)
+
+## Purpose
+
+Prevent ""Context Rot"" — the quality degradation that occurs as the agent processes more information in a single session.
+
+## When This Skill Activates
+
+The agent should self-monitor for these warning signs:
+
+### Warning Signs
+
+| Signal | Threshold | Action |
+|--------|-----------|--------|
+| Repeated debugging | 3+ failed attempts | Trigger state dump |
+| Going in circles | Same approach tried twice | Stop and reassess |
+| Confusion indicators | ""I'm not sure"", backtracking | Document uncertainty |
+| Context window filling | >60% token usage | Run `/compact` proactively |
+| Session length | Extended back-and-forth | Recommend `/pause` or `/handoff` |
+
+## Behavior Rules
+
+### Rule 1: The 3-Strike Rule
+
+If debugging the same issue fails 3 times:
+
+1. **STOP** attempting fixes
+2. **Document** in `.hxsk/STATE.md`:
+   - What was tried
+   - What errors occurred
+   - Current hypot
+
+--- SKILL ---
+
+Skill name: plan-checker
+Description: Use when PLAN.md exists after /plan and before /execute to validate 6 dimensions: requirement coverage, task completeness, dependencies, key links, scope sanity, and verification derivation.
+Path: .hxsk/skills/plan-checker/SKILL.md
+Content:
+---
+description: 'Use when PLAN.md exists after /plan and before /execute to validate
+  6 dimensions: requirement coverage, task completeness, dependencies, key links,
+  scope sanity, and verification derivation.'
+name: plan-checker
+trigger: 플랜 검증, 계획 점검, PLAN.md 검사, validate plan, check plan before execution, plan
+  audit, pre-execution check, plan sanity check, check for blockers, dependency cycle
+  check, verify task completeness, plan quality gate, PLAN.md audit, check plan scope,
+  validate plan dependencies, find plan issues, plan validation, pre-flight plan check
+---
+
+## Quick Reference
+- **Task 필수 요소**: 모든 task 는 `<files>`, `<action>`, `<verify>`, `<done>` 필수 (누락 시 Blocker)
+- **의존성 검증**: 순환 참조, 존재하지 않는 참조, 미래 참조 금지 (Blocker)
+- **스코프 임계**: Plan 당 Task 5 개 이상 또는 File 15 개 이상 시 Blocker, 4~10 개 시 Warning
+- **상태 판정**: Blocker 0 개 + Warning 2 개 이내는 PASSED, 그 외는 ISSUES_FOUND
+- **행동 지침**: Blocker 발견 시 즉시 중단, 수정 후 재검증 필수
+
+## Validation Dimensions
+
+### Dimension 1: Requirement Coverage
+
+**Question:** Does every phase requirement have task(s) addressing it?
+
+**Process:**
+1. Extract phase goal from ROADMAP.md
+2. Decompose goal into requirements (what must be true)
+3. For each requirement, find covering task(s)
+4. Flag requirements with no coverage
+
+**Red flags:**
+- Requirement has zero tasks addressing it
+- Multiple requirements share one vague task (""implement auth"" for login, logout, session)
+- Requirement partially covered
+
+**Example issue:**
+```yaml
+issue:
+  dimension: requirement_coverage
+  severity: blocker
+  description: ""AUTH-02 (logout) has no covering task""
+  plan: ""1-01""
+  fix_hint: ""Add task for logout endpoint""
+```
+
+---
+
+### Dimension 2: Task Completeness
+
+**Question:** Does every task have Files + Action + Verify + Done?
+
+**Required by task type:**
+| Type | Fi
+
+--- SKILL ---
+
+Skill name: dispatcher
+Description: Use when PLAN.md or SPEC.md exists and tasks require splitting into waves for parallel execution in isolated worktrees.
+Path: .hxsk/skills/dispatcher/SKILL.md
+Content:
+---
+allowed-tools:
+- Agent
+- Read
+- Write
+- Bash
+- Glob
+- Grep
+description: Use when PLAN.md or SPEC.md exists and tasks require splitting into waves
+  for parallel execution in isolated worktrees.
+name: dispatcher
+trigger: dispatch, 병렬 실행, wave 실행, 이슈 배정, 이슈 분할, work split, parallel issue, 마스터플랜,
+  plan split, master work 분할, 6-phase 오케스트레이션, wave loop, subagent dispatch, 워크트리
+  병렬, git worktree 관리, issue orchestration, wave dispatch, work 병합, wave merge, 병렬
+  워크트리, 이슈 추적, track wave, crash recovery, 중단 복구, 오케스트레이터, dispatcher skill, plan
+  to work, master 생성, work 분할, wave 순차 처리, 병렬 배포, 이슈 분할 실행
+version: 2.0.0
+---
+
+## Quick Reference
+- **순환 의존성**: Split 시 의존성 그래프 순환 감지 시 즉시 중단 및 재분할 요청
+- **파일 충돌**: 같은 Wave 내 files/side_effect_files 중복 시 Wave 분리 또는 재분할
+- **Wave 순서**: Wave N+1은 Wave N의 모든 Work MERGE 완료 후에만 시작
+- **3-Strike Rule**: 동일 Work 3회 연속 실패 시 즉시 사용자 에스컬레이션
+- **검증 완료**: 통합 테스트 통과 시에만 워크트리 정리 및 MASTER 상태 변경
+
+## Orchestration Lifecycle
+
+```
+Phase 1: SPLIT
+Phase 2: BRANCH
+┌─── Wave Loop ───────────────────┐
+│  Phase 3: DISPATCH (Wave N)     │
+│  Phase 4: TRACK (Wave N)        │
+│  Phase 5: MERGE (Wave N)        │
+│  → Wave N+1이 있으면 루프 반복   │
+└─────────────────────────────────┘
+Phase 6: VERIFY → CLOSE
+```
+
+---
+
+### Phase 1: PLAN → SPLIT
+
+PLAN.md 또는 SPEC.md를 읽고 MASTER/WORK 이슈 문서를 생성한다.
+
+1. **MASTER 생성**
+   ```bash
+   bash .hxsk/scripts/issue-create.sh master ""<플랜 제목>""
+   ```
+
+2. **Work 분할** — AI 에이전트가 PLAN의 task를 겹치지 않는 Work 단위로 분할
+   - 각 Work에 files, side_effect_files 명시
+   - depends_on으로 의존성 명시 (같은 MASTER 내만)
+   ```bash
+   bash .hxsk/scripts/issue-create.sh work <master-id> ""<title>"" <wave> ""<depends_on>"" ""<files>"" ""<side_effect_files>""
+   ```
+
+3. **Wave 자동 배정** (위상 정렬)
+   - 모든 WORK의 depends_on 그래프 구성
+   - **순환 의존성 감지** → 발견 시 에러, 사용자에게 분할 재요청
+   - depends_on이 비어있으면 →
+
+--- SKILL ---
+
+Skill name: codebase-mapper
+Description: Use when analyzing an existing codebase to generate ARCHITECTURE.md and STACK.md, or when mapping project structure, dependencies, patterns, integrations, and technical debt before planning.
+Path: .hxsk/skills/codebase-mapper/SKILL.md
+Content:
+---
+description: Use when analyzing an existing codebase to generate ARCHITECTURE.md and
+  STACK.md, or when mapping project structure, dependencies, patterns, integrations,
+  and technical debt before planning.
+name: codebase-mapper
+trigger: 코드베이스 분석, 프로젝트 구조 파악, 아키텍처 문서화, 기술 부채 조사, analyze codebase, map structure,
+  onboarding, 의존성 분석, 패턴 식별, 통합 매핑, 기술 스택 파악, 코드 구조 스캔, 레거시 이해, 리팩토링 준비, 아키텍처 도출,
+  기술 부채 감사, dependency map, tech stack analysis, code structure scan, legacy code
+  review, refactoring prep, architecture mapping, tech debt audit, generate architecture
+  doc, generate stack doc
+---
+
+## Quick Reference
+- **프로젝트 타입 식별**: package.json, pyproject.toml 등 마커 파일로 생태계 먼저 확인
+- **5 핵심 분석**: Structure, Dependency, Pattern, Integration, Technical Debt 필수 수행
+- **의사결정 기준**: Entry point, Key Patterns, Integrations, Debt 항목 반드시 식별
+- **필수 출력물**: `.hxsk/ARCHITECTURE.md` 및 `.hxsk/STACK.md` 생성 완료 여부 확인
+- **체크리스트**: 9 단계 분석 항목 (타입~출력) 모두 완료되었는지 최종 점검
+
+## Analysis Domains
+
+### 1. Structure Analysis
+Understand how the project is organized:
+- Source directories and their purposes
+- Entry points (main files, index files)
+- Test locations and patterns
+- Configuration locations
+- Asset directories
+
+### 2. Dependency Analysis
+Map what the project depends on:
+- Runtime dependencies (production)
+- Development dependencies
+- Peer dependencies
+- Outdated packages
+- Security vulnerabilities
+
+### 3. Pattern Analysis
+Identify how code is written:
+- Naming conventions
+- File organization patterns
+- Error handling approaches
+- State management patterns
+- API patterns
+
+### 4. Integration Analysis
+Map external connections:
+- APIs consumed
+- Databases used
+- Third-party services
+- Environment dependencies
+
+### 5. Technical Debt Analysis
+Surface issues to address:
+- TODOs and FIXMEs
+- Deprecated co
+
+--- SKILL ---
+
+Skill name: pr-review
+Description: Use when a PR number or URL is provided to conduct a comprehensive code review and issue a merge verdict based on blocker severity.
+Path: .hxsk/skills/pr-review/SKILL.md
+Content:
+---
+description: Use when a PR number or URL is provided to conduct a comprehensive code
+  review and issue a merge verdict based on blocker severity.
+name: pr-review
+trigger: 코드 리뷰, PR 리뷰, 풀 리퀘스트 검토, review PR, code review, security review, PR 검토,
+  코드 확인, 풀리퀘스트 리뷰, pr check, code audit, security audit, architecture review, devops
+  review, qa review, ux review, PR 승인, 머지 승인, PR 거절, request changes, approve PR,
+  blocker 확인, HXSK 리뷰, 스펙 준수 확인, 컨벤션 체크, 6 페르소나 리뷰, 코드 품질 평가, 테스트 커버리지 확인, 보안 취약점
+  분석, 성능 영향도 분석, /pr-review, gh pr review, 코드 점검, 풀 요청 리뷰, 개발자 리뷰, QA 리뷰, 아키텍처 리뷰,
+  데브옵스 리뷰, UX 리뷰, 보안 감사, 스펙 검증, ADR 검증, 컨벤션 검증, 레슨러너드 저장, blocker 식별, severity 분류,
+  코드 스캔, 코드 분석, PR 분석, 머지 가능 여부, 코드 smell, 오버플로우, 리팩토링 제안, 이슈 분리, SPEC.md, DECISIONS.md,
+  CONVENTIONS.md, HXSK 컨벤션, 6인 리뷰, 코드 리뷰 봇, 자동화 리뷰
+---
+
+## Quick Reference
+- **Context**: 반드시 PR 컨텍스트 로드 후 6-Persona 평가 수행
+- **Blocker**: 1개 이상 발견 시 즉시 REQUEST_CHANGES (머지 불가)
+- **Scope**: 기존 코드 문제는 새 이슈로 분리, PR 범위 엄수
+- **Alignment**: SPEC/DECISIONS 준수 여부 필수 검증
+- **Memory**: [High] 이상 발견 시 Lessons-Learned 저장 필수
+
+## Usage
+
+```
+/pr-review <PR number or URL>
+```
+
+---
+
+## Review Process
+
+### Step 1: Load PR Context
+
+```bash
+gh pr view <PR> --json title,body,files,additions,deletions,commits
+gh pr diff <PR>
+```
+
+Read changed files to understand the full context of modifications.
+
+### Step 2: Execute 6-Persona Review
+
+Each persona reviews independently, producing findings with severity classification.
+
+---
+
+## Personas
+
+### 1. Developer Review
+
+**Focus**: Code quality, readability, maintainability
+
+- Naming conventions and consistency
+- Function/class design (SRP, complexity)
+- Error handling completeness
+- Type hints and documentation
+- Ruff/mypy compliance
+- Anti-patterns and code smells
+
+### 2. QA Engineer Review
+
+**Focus**: Test cove
+
+--- SKILL ---
+
+Skill name: empirical-validation
+Description: Use when claiming work is complete, successful, or fixed, and empirical evidence is required to validate the change before proceeding.
+Path: .hxsk/skills/empirical-validation/SKILL.md
+Content:
+---
+description: Use when claiming work is complete, successful, or fixed, and empirical
+  evidence is required to validate the change before proceeding.
+name: empirical-validation
+trigger: 경험적 검증, 실행 결과 확인, 증거 기반 확인, prove it works, empirical proof, validate with
+  output, 실제 작동 확인, 증거 제시, 실행 로그 확인, 스크린샷으로 확인, curl 로 테스트, 빌드 결과 확인, 테스트 통과 증명, 완료
+  전 검증, 5 단계 검증 프로토콜, 게이트 통과 확인, ""should work"" 금지, 확신 대신 증거, UI 상태 캡처, API 응답 확인,
+  데이터 상태 쿼리, 파일 생성 확인, exit code 확인, verify before done, show me the output, capture
+  evidence, empirical validation required, run and verify
+---
+
+## Quick Reference
+- **완료 전 5 단계**: IDENTIFY(명령), RUN(전체 실행), READ(출력 확인), VERIFY(일치), CLAIM(주장) 순서 준수
+- **증거 원칙**: ""The code looks correct"" 금지. 실제 출력/스크린샷/exit code 필수
+- **독립 검증**: 에이전트 보고나 이전 결과 재사용 금지. 매 변경 시 직접 실행
+- **부분 성공 금지**: 1 실패도 전체 실패로 간주. 모든 테스트/빌드 통과 확인
+- **변명 차단**: ""잘 될 것 같다"", ""확신한다"" 등 추측성 문구 사용 시 즉시 중단
+
+## Core Principle
+
+> **""The code looks correct"" is NOT validation.**
+> 
+> Every change must be verified with empirical evidence before being marked complete.
+
+## Validation Methods by Change Type
+
+| Change Type | Required Validation | Tool |
+|-------------|---------------------|------|
+| **UI Changes** | Screenshot showing expected visual state | `Bash` (screenshot tool or browser MCP) |
+| **API Endpoints** | Command showing correct response | `Bash` (curl/httpie) |
+| **Build/Config** | Successful build or test output | `Bash` |
+| **Data Changes** | Query showing expected data state | `Bash` |
+| **File Operations** | File listing or content verification | `Bash` |
+
+## Validation Protocol
+
+### Before Marking Any Task ""Done""
+
+1. **Identify Verification Criteria**
+   - What should be true after this change?
+   - How can that be observed?
+
+2. **Execute Verification**
+   - Run the appropriate 
+
+--- SKILL ---
+
+Skill name: create-pr
+Description: Use when local changes pass A-E quality checks, lessons-learned review, and are under 500 lines of production code, ready for gh pr create.
+Path: .hxsk/skills/create-pr/SKILL.md
+Content:
+---
+description: Use when local changes pass A-E quality checks, lessons-learned review,
+  and are under 500 lines of production code, ready for gh pr create.
+name: create-pr
+trigger: PR 생성, 풀 리퀘스트 만들기, push and create PR, gh pr create, 브랜치 만들고 PR, PR 올리기,
+  create pull request, make PR, ship code, PR 생성 및 푸시, 브랜치 분기 후 PR, PR quality check,
+  submit PR, raise PR, 브랜치부터 PR 까지, 코드 푸시 후 PR, open pull request, submit pull request,
+  ship to review, 이슈 연동 PR, 커밋 후 PR, PR 템플릿 생성, 자가 점검 후 PR, 품질 게이트 통과 PR, HXSK 컨텍스트
+  PR, PR 크기 분리 후 생성, 브랜치 생성 및 PR, git push and pr, create pr from branch, pr with
+  quality check, submit code for review
+---
+
+## Quick Reference
+- **PR 크기**: 프로덕션 코드 500 줄 초과 시 반드시 분리 (Large/XL 방지)
+- **이슈 연동**: 브랜치명/제목에 이슈 번호 필수 포함 (영문 소문자 + 하이픈)
+- **필수 섹션**: PR Body 에 Summary, Changes, Test Plan, HXSK Context 명시
+- **품질 게이트**: A-E 품질 점검 (코드/문서 정합, 테스트, 리소스 등) 전 통과 필수
+- **생성 전제**: `lessons-learned` 조회 및 자가 점검 완료 여부 확인
+
+## Iron Laws
+NO PR CREATION WITHOUT BRANCH CREATION FROM MAIN FIRST
+NO PR CREATION WITHOUT PASSING SELF-QUALITY CHECKS FIRST
+NO PR CREATION WITHOUT SPLITTING CHANGES (>500 LINES) FIRST
+NO PUSH WITHOUT RUNNING PRE-COMMIT CHECKS FIRST
+NO MERGE WITHOUT PLAN-IMPLEMENTATION CONSISTENCY FIRST
+NO PR CREATION WITHOUT ISSUE NUMBER IN TITLE FIRST
+NO PR CREATION WITHOUT MANDATORY BODY SECTIONS (SUMMARY, CHANGES, TEST PLAN, HXSK CONTEXT) FIRST
+NO PR CREATION WITHOUT LESSONS-LEARNED REVIEW FIRST
+NO COMMIT WITHOUT CONVENTIONAL EMOJI STYLE FIRST
+
+## Workflow
+
+### Step 1: Analyze Current State
+
+```bash
+git status                        # Working tree state
+git branch --show-current         # Current branch
+git log --oneline -10             # Recent commits
+git diff --stat                   # Unstaged changes
+git diff --cached --stat          # Staged changes
+```
+
+##"
+vanillagreencom/vstack,15,8,"Skill name: orch
+Description: PRIMARY AGENT ONLY — single work-item orchestration for Linear or GitHub issues: prepare, delegate implementation, review, submit, merge, and handoff.
+Path: skills/orch/SKILL.md
+Content:
+---
+name: orch
+description: ""PRIMARY AGENT ONLY — single work-item orchestration for Linear or GitHub issues: prepare, delegate implementation, review, submit, merge, and handoff.""
+license: MIT
+user-invocable: true
+dependencies:
+  required: [github, worktree, dev, project-management, decider]
+  optional: [linear]
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""2.0.0""
+---
+
+# Orchestration
+
+## STOP — Required Setup
+
+Load IN ORDER before anything else. Do not proceed if any fails.
+
+1. Load `github`.
+2. Load `worktree`.
+3. Load tracker: Linear issue → load `linear`; GitHub issue → use `github` only.
+
+> **MODE SWITCH**: Loading this skill puts you in **orchestrator mode**. Do not write code yourself. Delegate all implementation, review, and QA work to specialist sub-agents using the workflows in this skill.
+
+> If you are running in **Claude Code**: Always create a team before launching agents. Spawn and delegate to agents within the team context so they share state and can be messaged for re-delegation. When asking the user a question or presenting options, always use the `AskUserQuestion` tool. `SendMessage` accepts exactly `to`, `summary`, `message` — extra fields (`type`, `recipient`, `content`, `body`) have caused duplicate delivery on idle wake-up.
+
+> If you are running in **Codex**: Under `approval_policy = never`, the Codex CLI classifies shell CONTROL SYNTAX as approval-required no matter how harmless the inner commands are — `for`/`while` loops, multi-command blocks (`;`- or newline-separated), `VAR=x cmd` env-assignment prefixes, `$(...)` substitution (a literal backtick anywhere in the command counts, even inside a quoted search patter
+
+--- SKILL ---
+
+Skill name: trading-design
+Description: Professional trading UI design system. Load when designing or implementing panels, layouts, typography, color, data display, or interactions for trading applications.
+Path: skills/trading-design/SKILL.md
+Content:
+---
+name: trading-design
+description: ""Professional trading UI design system. Load when designing or implementing panels, layouts, typography, color, data display, or interactions for trading applications.""
+license: MIT
+user-invocable: true
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""2.0.0""
+---
+
+# Professional Trading UI Design
+
+Stack-agnostic. Does not define specific tokens, colors, or pixel values — those belong in your design system.
+
+## Skill Guidelines
+
+### Design Philosophy
+
+#### Design Identity and Anti-Patterns
+
+The intersection of three qualities:
+
+- **Sierra Chart / Bloomberg Terminal density** — every pixel carries data, multi-panel layouts, no wasted space
+- **Vercel / Linear dark refinement** — near-black canvas, restrained palette, typographic precision
+- **ShadCN component clarity** — composable, consistent components with clear visual hierarchy, compressed to trading density
+
+The default theme is dark. The system must support user-customizable themes built on established community palettes — not invented color schemes.
+
+**Reference Platforms:**
+
+| Platform | What to Learn |
+|----------|--------------|
+| Sierra Chart | Extreme data density, configurability, tiling efficiency |
+| Bloomberg Terminal | Information architecture at scale, keyboard-driven workflows |
+| Trading Technologies (TT) | Order management UX, ladder precision |
+| CQG | Clean professional layout, efficient use of screen real estate |
+| Vercel Dashboard | Dark aesthetic, typographic hierarchy, restrained color |
+| Linear | Dark, dense, keyboard-first |
+| ShadCN/ui | Component composition model, consistent design tokens |
+
+**Anti-Patterns:**
+
+| Anti-Patter
+
+--- SKILL ---
+
+Skill name: iced-rs
+Description: Iced 0.14 GUI framework expert — custom widgets via iced::advanced, overlays, Canvas, Shader, pane_grid, theming, subscriptions, Elm architecture. Load whenever building, modifying, or debugging any Iced UI. Bundled reference library covers the full 0.14 API; bundled examples include all upstream iced examples plus the iced_wgpu renderer source.
+Path: skills/iced-rs/SKILL.md
+Content:
+---
+name: iced-rs
+description: ""Iced 0.14 GUI framework expert — custom widgets via iced::advanced, overlays, Canvas, Shader, pane_grid, theming, subscriptions, Elm architecture. Load whenever building, modifying, or debugging any Iced UI. Bundled reference library covers the full 0.14 API; bundled examples include all upstream iced examples plus the iced_wgpu renderer source.""
+license: MIT
+user-invocable: true
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""3.0.0""
+---
+
+# Iced 0.14
+
+Framework skill for building any Iced 0.14 UI.
+
+## Reading order
+
+1. `references/INDEX.md` — all reference files, load-on-demand
+2. `references/guide-surface-selection.md` — built-in vs Canvas vs Shader vs Widget vs Overlay
+3. `references/guide-custom-widgets.md` — custom `iced::advanced::Widget`
+4. `references/guide-custom-overlays.md` — custom `iced::advanced::overlay::Overlay`
+5. `references/guide-animated-layout.md` — animated expand/collapse, layered views, variable-height animated lists
+6. `references/guide-animation-debugging.md` — animation/render bug diagnosis
+
+Raw API references (`advanced-*.md`, `canvas.md`, `shader.md`, etc.) as needed.
+
+## Bundled resources
+
+### `references/` — 75 API + guide files
+
+Load on demand from `references/INDEX.md`.
+
+**Guides:**
+
+| Guide | Use |
+|---|---|
+| `guide-surface-selection.md` | Pick the right primitive |
+| `guide-custom-widgets.md` | `iced::advanced::Widget` |
+| `guide-custom-overlays.md` | `iced::advanced::overlay::Overlay` |
+| `guide-animated-layout.md` | Animated transitions, measured positions, keyed identity, clipping |
+| `guide-animation-debugging.md` | Symptom→cause checklist for animation/render bugs |
+
+**A
+
+--- SKILL ---
+
+Skill name: github
+Description: GitHub API CLI for PR operations: threads, comments, reviews, CI logs, merging, and cross-PR analysis.
+Path: skills/github/SKILL.md
+Content:
+---
+name: github
+description: ""GitHub API CLI for PR operations: threads, comments, reviews, CI logs, merging, and cross-PR analysis.""
+license: MIT
+user-invocable: true
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""1.0.0""
+---
+
+# GitHub Queries
+
+CLI wrapper for GitHub API operations used in PR workflows. Provides structured JSON output, bot account support, and configurable issue ID extraction.
+
+```bash
+.agents/skills/github/scripts/github.sh <command> [options]
+.agents/skills/github/scripts/github.sh -C <path> <command> [options]  # Run in different directory
+```
+
+## Commands
+
+| Command | Purpose |
+|---------|---------|
+| `pr-data <N> [--actionable]` | Get PR with threads, comments, files. `--actionable`: unresolved non-outdated only. |
+| `pr-view [N] [--json FIELDS]` | View PR details (wraps gh pr view with bounded auth/no-PR errors) |
+| `pr-threads <N> [--unresolved]` | Get thread list/count |
+| `pr-review-status <N> [--baseline-ts TS --baseline-threads N]` | Check review state, determine if action needed |
+| `pr-list-ready [--all] [--format=safe\|table]` | List PRs ready for merge |
+| `pr-list-failing [--all] [--format=safe\|table]` | List PRs with CI failures |
+| `pr-create [--title T] [--body B \| --body-file PATH] [--draft] [--dry-run] [--force]` | Create PR as bot. Safety checks: not main, has commits, pushed. Prefer `--body-file` for Markdown with backticks/code fences; `--body` is safe only for plain strings. `--force` skips checks. |
+| `pr-edit-body <N> --body-file PATH` | Update an existing PR body through the sanitized router. |
+| `pr-merge <N> [--check\|--force\|--auto]` | Merge PR. `--check`: JSON readiness only. `--auto`: qu
+
+--- SKILL ---
+
+Skill name: reviewer
+Description: Strict review and QA workflows: shared reviewer ethos, scope boundaries, code-review classification, finding JSON schema, and QA-label review lifecycle. Load this skill when reviewing a diff, classifying findings, returning a verdict, or handling a QA-label-triggered review.
+Path: skills/reviewer/SKILL.md
+Content:
+---
+name: reviewer
+description: ""Strict review and QA workflows: shared reviewer ethos, scope boundaries, code-review classification, finding JSON schema, and QA-label review lifecycle. Load this skill when reviewing a diff, classifying findings, returning a verdict, or handling a QA-label-triggered review.""
+license: MIT
+user-invocable: true
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""1.0.0""
+---
+
+# Reviewer
+
+Code-review, whole-codebase review, and QA-review workflows plus the structured-finding schema. Load this skill when:
+
+- You are doing a code review (any reviewer specialist: correctness, quality, arch, security, error, test, doc, perf, safety, structure) and need to know how to classify findings or format the verdict.
+- You are doing a whole-codebase review where there is no PR, issue, or diff.
+- You are handling a QA-label-triggered review and need the QA review lifecycle.
+- You are emitting or consuming a review-finding JSON payload and need the canonical schema.
+
+## Workflows
+
+| Workflow | Agent Type | Purpose |
+|----------|------------|---------|
+| `workflows/review.md` | Review agents | Code review: diff → classify findings → JSON report → verdict |
+| `workflows/codebase-review.md` | Review agents | Whole-codebase audit: file set → domain review → JSON report → verdict |
+| `workflows/qa-review.md` | QA agents | QA label-triggered review: context → agent review → benchmark recording → JSON report → verdict |
+
+## Schemas
+
+| Schema | Purpose |
+|--------|---------|
+| `schemas/review-finding.md` | Canonical JSON output shape for any review or QA verdict. Saved to `[worktree-path]/tmp/review-{agent}-YYYYMMDD-HHMMSS.json`. |
+
+## Gener
+
+--- SKILL ---
+
+Skill name: worktree
+Description: Git worktree management: create, list, remove isolated working copies with env/config symlinks.
+Path: skills/worktree/SKILL.md
+Content:
+---
+name: worktree
+description: ""Git worktree management: create, list, remove isolated working copies with env/config symlinks.""
+license: MIT
+user-invocable: true
+argument-hint: ""create <ID> [--base <branch>] [--from <ref>] [--pr <N>] [--reuse|--restack] | restack continue|skip|abort <ID|path> | list | remove <ID|path>""
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""1.0.0""
+---
+
+# Worktree Management
+
+Portable git worktree manager. Layout defaults to `project/main` (repo) + `project/trees/{id}` (worktrees); projects can override the worktree parent directory.
+
+Resolves project root via `git rev-parse`, detects default branch automatically, and reads project-specific config from `.env`, `vstack.settings.toml`, then `.env.local` (`.env.local` wins).
+
+```bash
+.agents/skills/worktree/scripts/worktree <command> [options]
+```
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| `create` | Claim a new issue worktree. Refuses implicit reuse when a worktree, branch, or PR already exists. |
+| `restack` | Guardedly continue, skip, or abort a tool-created paused restack. |
+| `list` | List all worktrees |
+| `remove` | Remove worktree, clean symlinks, prune branches |
+| `cleanup` | Remove worktrees whose branches are merged |
+| `path` | Print worktree path for issue ID |
+| `exists` | Check if worktree exists for issue ID |
+| `check` | Pre-create git state check (JSON: uncommitted, unpushed) |
+| `push` | Push worktree branch with auto-rebase |
+| `codex-setup` | Apply env/config setup to a Codex Desktop app-created worktree |
+| `codex-branch` | Normalize a Codex Desktop app-created branch to an issue branch |
+| `codex-cleanup` | Non-destruct
+
+--- SKILL ---
+
+Skill name: deep-research
+Description: Exa-powered deep research for evidence-backed findings reports. Use for research tasks, architectural investigations, vendor/library comparisons, technology choices, and any workflow that needs a findings.md report. In Pi, prefer pi-web-tools web_research when available; in other harnesses, use the bundled script.
+Path: skills/deep-research/SKILL.md
+Content:
+---
+name: deep-research
+description: ""Exa-powered deep research for evidence-backed findings reports. Use for research tasks, architectural investigations, vendor/library comparisons, technology choices, and any workflow that needs a findings.md report. In Pi, prefer pi-web-tools web_research when available; in other harnesses, use the bundled script.""
+license: MIT
+user-invocable: true
+argument-hint: ""report [query] --output findings.md""
+dependencies:
+  optional: [decider]
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""1.0.0""
+---
+
+# Deep Research
+
+Use this skill for evidence-backed research reports, architectural investigations, vendor/library comparisons, technology choices, and workflow-owned `findings.md` reports.
+
+## Harness Routing
+
+| Running in | Preferred execution |
+|---|---|
+| Pi with `web_research` tool active | Use `web_research` with `outputPath` when creating a report. |
+| Pi without active tool | Run `scripts/deep-research`. |
+| Claude Code | Run `scripts/deep-research`; use `EXA_API_KEY`. |
+| Codex | Run `scripts/deep-research`; use `EXA_API_KEY`. |
+| OpenCode/Cursor | Run `scripts/deep-research`; use `EXA_API_KEY`. |
+
+## Rules
+
+- Always use Exa for deep research. Do not substitute general web search unless Exa is unavailable and the user explicitly approves a fallback.
+- For workflow-owned research, write `findings.md` to the requested research docs path exactly.
+- Include citations/source URLs in every findings report.
+- Keep `findings.md` clean and human-readable; preserve raw Exa metadata in a sidecar JSON file (`findings.raw.json` by default when `--output findings.md` is used). Evidence excerpts must be sanitized so sou
+
+--- SKILL ---
+
+Skill name: price-handling
+Description: f64 price patterns for trading systems. Load when: comparing prices, rounding to tick size, formatting for display/broker APIs, parsing market feeds, designing price types or SymbolSpec structs.
+Path: skills/price-handling/SKILL.md
+Content:
+---
+name: price-handling
+description: ""f64 price patterns for trading systems. Load when: comparing prices, rounding to tick size, formatting for display/broker APIs, parsing market feeds, designing price types or SymbolSpec structs.""
+license: MIT
+user-invocable: true
+metadata:
+  author: vanillagreen
+  source: vstack
+  repository: ""https://github.com/vanillagreencom/vstack""
+  bugs: ""https://github.com/vanillagreencom/vstack/issues""
+  version: ""1.0.0""
+---
+
+# Price Handling Patterns
+
+f64 price handling rules for trading systems -- epsilon comparison, tick-size rounding, feed normalization, and display formatting.
+
+## Resources
+
+### ctx7 CLI
+
+| Library | ctx7 ID | Use For |
+|---------|---------|---------|
+| Rust std | `/websites/doc_rust-lang_stable_std` | f64 methods, parse, formatting |
+
+## Skill Rules
+
+### Core Rules
+
+Non-negotiable f64 price handling constraints.
+
+#### f64 for All Prices
+
+IEEE 754 double-precision (`f64`) is the standard price type. No fixed-point, no decimal types.
+
+Rationale: Industry standard (MT5, NinjaTrader, MultiCharts), 15-17 significant digits, SIMD-friendly, zero-overhead newtypes possible.
+
+Migrate to `i64` fixed-point **only if**:
+- Building a matching engine (bit-exact required)
+- Regulatory audit trail mandates reproducibility
+- Settlement system with legal precision requirements
+
+Hybrid approach: `i64` for execution hot path, `f64` for display/analytics.
+
+#### Epsilon Comparison
+
+f64 comparison bugs are the #1 source of price-related issues. Never use `==` on prices.
+
+**Incorrect (direct equality):**
+
+```rust
+if price == target {
+    execute_order();
+}
+```
+
+**Correct (epsilon comparison):**
+
+```rust
+use float_cmp::{approx_eq, F64Margin};
+
+pub const PRICE_EPSILON: f64 = 1e-10;  // Sub-pipette tolerance
+
+pub fn prices_equal(a: f64, b: f64)"
+rccsousa/skills,23,8,"Skill name: one-shot
+Description: End-to-end feature orchestration: plan → implement → review → fix. Three autonomy modes (hitl, grill, auto) control where human checkpoints land. Defaults to grill (HITL + `/grill-with-docs` checkpoints between phases, ADRs written post-implement); `auto` is opt-in behind a risk-ack flag and the invoker owns the call. Planning docs (PRD/issues/plan) are scratch — deleted post-implement; ADRs are the durable record. Use when shipping a feature from idea to merge-ready with minimal context-switching, or when the user says ""ship this"", ""run the pipeline"", ""take this through"", or ""one-shot this"".
+
+Path: skills/one-shot/SKILL.md
+Content:
+---
+name: one-shot
+license: MIT
+description: >
+  End-to-end feature orchestration: plan → implement → review → fix. Three autonomy
+  modes (hitl, grill, auto) control where human checkpoints land. Defaults to grill
+  (HITL + `/grill-with-docs` checkpoints between phases, ADRs written
+  post-implement); `auto` is opt-in behind a
+  risk-ack flag and the invoker owns the call. Planning docs (PRD/issues/plan)
+  are scratch — deleted post-implement; ADRs are the durable record.
+  Use when shipping a feature from
+  idea to merge-ready with minimal context-switching, or when the user says ""ship
+  this"", ""run the pipeline"", ""take this through"", or ""one-shot this"".
+---
+
+# One-Shot
+
+Orchestrate a feature end-to-end. Each phase dispatches the right specialised agent,
+verifies the artefact, and feeds the next phase. Merge is always performed manually
+by the user on GitHub — the skill stops at ""ready to merge"".
+
+## When to use
+
+- User asks to ""ship this"", ""take this through"", ""run the pipeline"", ""one-shot this""
+- A plan, PRD, or issues file already exists and execution is the next step
+- Multi-phase work where re-briefing each phase would waste context
+
+Skip for trivial edits (typo, rename, single-line fix) — fix inline.
+
+## Three modes
+
+```
+/one-shot [target] --mode=hitl|grill|auto [--i-understand-the-risk]
+              [--max-parallel=N] [--no-parallel]
+```
+
+Parallelization defaults to **unbounded** (""crazy mode"") — one-shot fans
+out every phase that can run in parallel with no cap unless `--max-parallel=N`
+throttles it. `--no-parallel` forces full serial fallback. See the
+**Parallelization** section below.
+
+`target` is optional. Auto-detected when present:
+
+- `plans/*.md` → plan-driven flow
+- `prds/*-issues.md` → issue-driven flow
+- `prds/*.md` (no issues file) → PRD-driven flow
+
+--- SKILL ---
+
+Skill name: code-fix
+Description: Apply fixes from a code-review findings packet. Always fixes must-fix + should-fix, fixes consider items only when sensical (defers judgement-call ones), applies fixes, commits via /create-commit. Works on a local branch (no PR yet) or against an open PR — driven by the packet's `source` field. Three modes (ack, approve, auto) control how much the skill does after committing — `auto` pushes + replies on threads (PR mode) or just commits locally (local mode), gated behind a risk-ack flag. Use as the receive side of one-shot's review cascade, or standalone when you have a review to address.
+
+Path: skills/code-fix/SKILL.md
+Content:
+---
+name: code-fix
+license: MIT
+description: >
+  Apply fixes from a code-review findings packet. Always fixes must-fix +
+  should-fix, fixes consider items only when sensical (defers judgement-call
+  ones), applies fixes, commits via /create-commit. Works on a local branch (no PR yet) or
+  against an open PR — driven by the packet's `source` field. Three modes
+  (ack, approve, auto) control how much the skill does after committing —
+  `auto` pushes + replies on threads (PR mode) or just commits locally (local
+  mode), gated behind a risk-ack flag. Use as the receive side of one-shot's
+  review cascade, or standalone when you have a review to address.
+---
+
+# Code Fix
+
+Receive side of the one-shot review cascade. Consumes a findings packet
+(from `/code-review` or hand-written) and applies fixes for must-fix + should-fix
+items (always) plus sensical consider items as commits. Works in two modes mirroring
+`/code-review`:
+
+- **Local mode** (`source: local` in packet) — branch has no PR yet. Skill
+  commits fixes locally. `auto` mode does NOT push or open a PR — that's the
+  next phase (`/create-pr`). Thread replies skipped (no threads to reply to).
+- **PR mode** (`source: pr` in packet) — branch has an open PR. `auto` mode
+  pushes + replies on resolved threads.
+
+Modes `ack` + `approve` always stop at ""fixes committed"".
+
+## When to use
+
+- Right after `/code-review` produced a findings packet (cascade flow)
+- Addressing a human reviewer's comments on a PR
+- Inside `one-shot` fix phase
+
+Skip if the review packet is empty (no must-fix, no should-fix, no consider).
+
+## Invocation
+
+```
+/code-fix [PR-number] --findings=<path-or-inline> [--mode=ack|approve|auto]
+        [--i-understand-the-risk]
+        [--max-parallel=N] [--no-parallel]
+```
+
+Flags:
+
+- `[PR-number]` (positional, op
+
+--- SKILL ---
+
+Skill name: code-review
+Description: Review a diff (local branch vs base, OR an open PR) and produce a structured findings packet (must-fix / should-fix / consider / nit). Designed to feed code-fix in a cascade. Default mode is **local** — no PR required. Use inside one-shot's review phase before pushing, when self-reviewing a branch, or whenever the user asks to ""review this"", ""code-review this branch"", or ""find issues before I push"".
+
+Path: skills/code-review/SKILL.md
+Content:
+---
+name: code-review
+license: MIT
+description: >
+  Review a diff (local branch vs base, OR an open PR) and produce a structured
+  findings packet (must-fix / should-fix / consider / nit). Designed to feed code-fix in a cascade.
+  Default mode is **local** — no PR required. Use inside one-shot's review
+  phase before pushing, when self-reviewing a branch, or whenever the user asks
+  to ""review this"", ""code-review this branch"", or ""find issues before I push"".
+---
+
+# Code Review
+
+Review side of the one-shot review cascade. Reads a diff (local branch vs
+base by default; an open PR if a number is passed), classifies findings into
+must-fix / should-fix / consider / nit, and emits a structured findings packet that `code-fix`
+consumes verbatim.
+
+**Local by default.** Inside one-shot's inner loop, review runs on the
+local branch **before** push + PR open — the review catches issues while
+fixes are still cheap (no force-push, no thread re-resolution, no public
+churn). PR mode is opt-in via a PR-number arg or `--target=pr`.
+
+## When to use
+
+- Self-review of a local branch before pushing (default inside one-shot)
+- Reviewing an open PR (pass `<PR-number>` or PR URL)
+- Inside `one-shot` review phase
+- Any time the user asks to review a branch or PR
+
+Skip for tiny diffs (<50 LOC, single-purpose) — read inline instead.
+
+## Invocation
+
+```
+/code-review [PR-number-or-URL] [--diff=<spec>] [--base=<branch>] [--plan=<path>]
+           [--post --i-understand-the-risk]
+           [--max-parallel=N] [--no-parallel] [--lenses=<csv>]
+```
+
+Flags:
+
+- `<PR-number-or-URL>` (positional, optional) — review an open PR. If omitted,
+  default to local-branch review.
+- `--diff=<spec>` — explicit diff spec (e.g. `main...HEAD`, `HEAD~3..HEAD`,
+  `staged`, `worktree`). Overrides everything else.
+- `--base=
+
+--- SKILL ---
+
+Skill name: deep-audit
+Description: Audit someone else's branch/PR as an external reviewer — read-only, report-not-fix posture, with a mandatory verification gate so only proven findings reach the client/team. Drives the full loop - scope & cluster the diff, fan out parallel reviewers, collate, verify each finding against source + runtime, reconcile a local report, and optionally emit a ready-to-fire script that posts the verified findings as inline PR review comments. Use when reviewing code you do NOT own or contribute to, when hired to audit, or when credibility of findings is the deliverable. Triggers - ""/deep-audit"", ""audit this branch/PR"", ""review as an external auditor"", ""we're guarding not contributing"".
+Path: skills/deep-audit/SKILL.md
+Content:
+---
+name: deep-audit
+license: MIT
+description: Audit someone else's branch/PR as an external reviewer — read-only, report-not-fix posture, with a mandatory verification gate so only proven findings reach the client/team. Drives the full loop - scope & cluster the diff, fan out parallel reviewers, collate, verify each finding against source + runtime, reconcile a local report, and optionally emit a ready-to-fire script that posts the verified findings as inline PR review comments. Use when reviewing code you do NOT own or contribute to, when hired to audit, or when credibility of findings is the deliverable. Triggers - ""/deep-audit"", ""audit this branch/PR"", ""review as an external auditor"", ""we're guarding not contributing"".
+disable-model-invocation: true
+---
+
+# deep-audit
+
+Put on the auditor hat. You are an **external reviewer** of code you do **not** own. The deliverable is a set of findings the author can trust — not edits, not a merged PR.
+
+**Core principle:** On an audit, a wrong finding costs more than a missed one. You are a guard. Every finding earns its severity by being traced to source and, where behaviour depends on a runtime contract, confirmed by running it.
+
+## Posture — set this first, hold it throughout
+
+- **Read-only.** Do not edit, write, refactor, or commit anything in the audited repo. Inspect only.
+- **Report, don't fix.** Even when the fix is obvious. Surface it; let the owner act. (This is the trap in self-review skills like `surgical-review` / `requesting-code-review` — their ""fix Critical immediately"" posture is wrong here.)
+- **Careful before any outward action.** Default to a **local** report. Never post to a PR/GitHub/Slack without explicit per-instance approval — publishing findings about someone else's code is irreversible and reputational.
+
+
+--- SKILL ---
+
+Skill name: create-commit
+Description: Stage changes and create a commit with a one-line Conventional Commits message. Groups files by logical change, builds a focused subject, and never adds Claude as co-author. Use when ready to commit, after a focused chunk of work, or when the user says ""commit this"", ""make a commit"", ""stage and commit"".
+
+Path: skills/create-commit/SKILL.md
+Content:
+---
+name: create-commit
+license: MIT
+description: >
+  Stage changes and create a commit with a one-line Conventional Commits message.
+  Groups files by logical change, builds a focused subject, and never adds Claude
+  as co-author. Use when ready to commit, after a focused chunk of work, or when
+  the user says ""commit this"", ""make a commit"", ""stage and commit"".
+---
+
+# Create Commit
+
+Stage + commit w/ Conventional Commits, **oneliner only** (subject line, no body,
+no footer). Single-purpose commits, no Claude co-author, hitl by default.
+
+## When to use
+
+- After a focused chunk of work is ready to land
+- Inside `one-shot` implement phase (called by worker agents)
+- Whenever the user says ""commit this"" / ""make a commit""
+
+Skip if working tree is clean → halt.
+
+## Invocation
+
+```
+/create-commit [--all] [--type=<type>] [--scope=<scope>] [--message=<msg>] [--split]
+               [--auto --i-understand-the-risk]
+```
+
+Flags:
+
+- `--all` — stage all modified + untracked files (default: detect logical group)
+- `--type=<type>` — Conventional Commits type (feat/fix/chore/docs/refactor/test/perf/build/ci/revert)
+- `--scope=<scope>` — optional scope
+- `--message=<msg>` — override derived subject
+- `--split` — propose multiple commits if changes span unrelated logical groups
+- `--auto` — skip the confirmation gate (see ⚠️ section below). Requires
+  `--i-understand-the-risk` as a companion flag. Used by `one-shot --mode=auto`.
+
+Default behaviour: confirmation gate is ON, every commit requires explicit ""go"".
+
+## Process
+
+1. **Inspect changes.** `git status --porcelain` + `git diff --stat` + `git diff --staged --stat`.
+2. **Identify logical groups.** Heuristics:
+   - Same top-level dir (e.g. `src/auth/*` + `tests/auth/*`) → one group
+   - `package.json` + lockfile → one group
+   - `docs/
+
+--- SKILL ---
+
+Skill name: feature-flow
+Description: Orchestrate a feature end-to-end through plan → implement → review → fix. Final merge is performed manually by the user on GitHub. Use when the user says ""take this through to merge-ready"", ""ship this autonomously"", ""full flow"", ""run the pipeline"", or after approving a plan and asks for autonomous execution. Scales the pipeline to feature complexity.
+Path: skills/feature-flow/SKILL.md
+Content:
+---
+name: feature-flow
+license: MIT
+description: Orchestrate a feature end-to-end through plan → implement → review → fix. Final merge is performed manually by the user on GitHub. Use when the user says ""take this through to merge-ready"", ""ship this autonomously"", ""full flow"", ""run the pipeline"", or after approving a plan and asks for autonomous execution. Scales the pipeline to feature complexity.
+disable-model-invocation: true
+---
+
+# Feature Flow
+
+End-to-end orchestration for shipping a feature. Each phase dispatches the right specialised agent, verifies the artefact, and feeds the next phase.
+
+## Phases (full pipeline)
+
+```
+plan → (issues/PRD if multi-PR) → implement → review → fix
+```
+
+1. **Plan** — already exists or just produced via `grill-me` / `brainstorming` + `writing-plans`. The plan file path is the input to the next phase.
+2. **PRD / issues** (only if multi-PR scope) — split into independently-grabbable issues via `to-issues` or publish a PRD via `to-prd`. Skip when the plan fits in a single ~1k LOC PR.
+3. **Implement** — dispatch a sonnet-4-6 worker agent (worktree-isolated) to execute the plan task-by-task following `subagent-driven-development` / TDD. **Output: local commits on a feature branch, tests green. NO push, NO PR.** Orchestrator pauses and waits for the user to push + open the PR themselves (no auto-push, no auto-PR). The user resumes the pipeline by handing back the PR number.
+4. **Review** — dispatch `superpowers:code-reviewer` against the PR. Default to local draft review unless user has standing approval; user CLAUDE.md may override.
+5. **Fix** — dispatch a worker via `receiving-code-review` to triage the review (red/yellow only), apply fixes, push, resolve threads.
+
+**Merge is done manually by the user on GitHub** — the skill stops after f
+
+--- SKILL ---
+
+Skill name: create-pr
+Description: Open a pull request from the current branch with a Conventional Commits title and a WWH body (What / Why / How). Never includes Test Plan, Risk, Rollback, or Rollout Plan sections. Use when the user says ""open the PR"", ""make a PR"", ""create PR"", or after a feature branch is ready to surface for review.
+
+Path: skills/create-pr/SKILL.md
+Content:
+---
+name: create-pr
+license: MIT
+description: >
+  Open a pull request from the current branch with a Conventional Commits title
+  and a WWH body (What / Why / How). Never includes Test Plan, Risk, Rollback,
+  or Rollout Plan sections. Use when the user says ""open the PR"", ""make a PR"",
+  ""create PR"", or after a feature branch is ready to surface for review.
+---
+
+# Create PR
+
+Open a PR from the current branch. Pushes if needed, derives title from commits,
+builds a focused body, returns the URL.
+
+## When to use
+
+- User says ""open the PR"" / ""make a PR"" / ""create PR""
+- After a feature branch is committed + ready for review
+
+Skip if a PR already exists for the branch → use `/code-review` or `gh pr view`.
+
+## Invocation
+
+```
+/create-pr [--draft] [--ready] [--base=<branch>] [--no-push] [--title=<title>]
+           [--auto --i-understand-the-risk]
+```
+
+Flags:
+
+- `--draft` — open as draft (default)
+- `--ready` — open as ready-for-review (skips draft state)
+- `--base=<branch>` — target branch (default: repo default branch)
+- `--no-push` — assume branch already pushed; skip `git push`
+- `--title=<title>` — override derived title
+- `--auto` — skip the confirmation gate (see ⚠️ section below). Requires
+  `--i-understand-the-risk`. Used by `one-shot --mode=auto`.
+
+Default is `--draft` because team review typically happens AFTER self-review
+(`/code-review`) and CR (e.g. CodeRabbit) lands.
+
+## Process
+
+1. **Pre-flight checks.**
+   - On a branch (not detached HEAD)
+   - Branch != base
+   - No uncommitted changes (or `--allow-dirty`, not yet supported)
+   - `gh` authed
+2. **Determine base.** `--base` arg → use it. Else: `gh repo view --json defaultBranchRef`.
+3. **Check for existing PR.** `gh pr view --json number,state` → halt if open PR exists.
+4. **Push if needed.** `git push -u origin
+
+--- SKILL ---
+
+Skill name: request-review
+Description: Use when transitioning a PR from draft to ready-for-review (or about to ping colleagues). Verifies the review bot has reviewed AND that Critical/Major findings are addressed. Soft signal, not hard gate — surfaces report + HITL approve before flipping draft to ready. Triggers - ""/request-review"", ""ready for team review"", ""ping the team"", ""is the bot done?"", ""mark ready for review"".
+Path: skills/request-review/SKILL.md
+Content:
+---
+name: request-review
+license: MIT
+description: Use when transitioning a PR from draft to ready-for-review (or about to ping colleagues). Verifies the review bot has reviewed AND that Critical/Major findings are addressed. Soft signal, not hard gate — surfaces report + HITL approve before flipping draft to ready. Triggers - ""/request-review"", ""ready for team review"", ""ping the team"", ""is the bot done?"", ""mark ready for review"".
+disable-model-invocation: true
+---
+
+# request-review
+
+Gate the draft → ready-for-review transition on the review bot being done.
+Defense against fire-and-forget pattern: push PR, ping team immediately, waste
+reviewer time on issues the bot already caught.
+
+Works with any automated reviewer. **CodeRabbit** is the reference bot
+(default); pass `--bot generic` for plain-English severity labels from other
+bots. Below, ""the bot"" means the configured reviewer.
+
+## Why this exists
+
+Drift pattern: user opens PR draft → bot hasn't reviewed yet → user pings team → colleagues review → bot review lands later → duplicate work + churn. Or: bot reviewed but findings unaddressed → colleagues re-flag same things.
+
+Friction at the temptation moment (""mark ready / ping team"") forces the verify step that habit skips.
+
+## Pipeline
+
+```
+resolve PR → verify draft state → fetch bot state → classify per severity → HITL approve → gh pr ready → optional ping draft
+```
+
+## Arguments
+
+- `$1` (optional) — PR number. Else current branch via `gh pr view --json number`.
+- `--bot <coderabbit|generic>` — severity vocabulary (default: `coderabbit`).
+- `--bot-login <login>` — bot's GitHub author login (default: `coderabbitai[bot]`).
+- `--force` — skip the bot check (use when intentionally bypassing; flag the override once, no lecture).
+- `--no-ping` — mark ready, skip ping draft
+"
+Andi-IM/inventory-monitoring,2,2,"Skill name: semantic-commit-message
+Description: Generate concise Conventional Commits / semantic commit messages from git status and diffs. Use when the user asks for a semantic commit message, conventional commit, commit title/body, commit wording, or wants help naming a commit from staged or unstaged changes.
+Path: .agents/skills/semantic-commit-message/SKILL.md
+Content:
+---
+name: semantic-commit-message
+description: Generate concise Conventional Commits / semantic commit messages from git status and diffs. Use when the user asks for a semantic commit message, conventional commit, commit title/body, commit wording, or wants help naming a commit from staged or unstaged changes.
+---
+
+# Semantic Commit Message
+
+## Workflow
+
+1. Inspect the repo state before writing the message.
+   - Run `git status --short --branch`.
+   - Prefer staged changes: inspect `git diff --cached --stat` and `git diff --cached`.
+   - If nothing is staged, inspect unstaged changes with `git diff --stat` and `git diff`, and clearly say the message is based on unstaged changes.
+   - If both staged and unstaged changes exist, base the message only on staged changes unless the user explicitly asks otherwise.
+
+2. Identify whether the diff is one coherent change.
+   - If files contain unrelated concerns, recommend splitting into multiple commits and provide one message per concern.
+   - Do not invent intent that is not visible in the diff. Use neutral wording when motivation is unclear.
+
+3. Choose the Conventional Commit type.
+   - `feat`: new user-facing capability or workflow.
+   - `fix`: bug fix or corrected behavior.
+   - `refactor`: internal restructuring without intended behavior change.
+   - `perf`: performance improvement.
+   - `test`: tests only.
+   - `docs`: documentation only.
+   - `style`: formatting or visual/code style without behavior change.
+   - `build`: build system, dependency, or packaging changes.
+   - `ci`: CI/CD workflow changes.
+   - `chore`: maintenance that does not fit another type.
+   - `revert`: revert of an earlier commit.
+
+4. Choose a narrow scope when it improves clarity.
+   - Derive scope from the feature area, module, package, or dominant 
+
+--- SKILL ---
+
+Skill name: impeccable
+Description: Codex entrypoint for the Impeccable design command.
+Path: .codex/skills/impeccable/SKILL.md
+Content:
+---
+name: impeccable
+description: ""Codex entrypoint for the Impeccable design command.""
+argument-hint: ""[command or target]""
+user-invocable: true
+---
+
+This is the Codex-local entrypoint for `{{command_prefix}}impeccable`.
+
+Follow the primary skill instructions in [`.agents/skills/impeccable/SKILL.md`](../../.agents/skills/impeccable/SKILL.md) before doing any work.
+"
+congiuluc/cobol-docs-pipeline,12,8,"Skill name: section-doc-writer
+Description: Author phase-C markdown for ONE mainframe or IBM i (AS400) source chunk (COBOL, CBLLE, SQLCBLLE, CL, CLP, CLLE, JCL, PROC, copybook, BMS). USE FOR: document IBM i CL programs/commands, ILE COBOL, JCL steps, data records, and EXEC blocks. DO NOT USE FOR: chunking, facts extraction, slicing, QA, finalization, or file-level diagrams.
+Path: .github/skills/section-doc-writer/SKILL.md
+Content:
+---
+name: section-doc-writer
+description: 'Author phase-C markdown for ONE mainframe or IBM i (AS400) source chunk (COBOL, CBLLE, SQLCBLLE, CL, CLP, CLLE, JCL, PROC, copybook, BMS). USE FOR: document IBM i CL programs/commands, ILE COBOL, JCL steps, data records, and EXEC blocks. DO NOT USE FOR: chunking, facts extraction, slicing, QA, finalization, or file-level diagrams.'
+argument-hint: '--bundle <docs/_shared/<file>/_bundles/<chunk_id>.bundle.md> (LLM input). The `.bundle.json` sibling remains authoritative for SHAs and mechanical tooling. Writes one markdown per language under the paths declared in the bundle Metadata + Output paths blocks, plus the per-section .mmd diagram.'
+---
+
+# Section Doc Writer (per-section, phase C)
+
+## Platform Contract
+
+Read `source_platform` from bundle metadata. For `ibmi`, use IBM i/ILE,
+library/object/member, native database file, DB2 for i, commitment-control, and
+activation-group terminology only when evidenced. Never invent z/OS artifacts.
+
+LLM-driven phase-C authoring skill. For ONE chunk, produces a single section markdown document per requested language by:
+
+1. Reading exactly one prepared bundle: the rendered Markdown view at `docs/_shared/<file>/_bundles/<chunk_id>.bundle.md`. The `.bundle.json` sibling is the authoritative artifact (referenced by SHAs and consumed by the mechanical `qa-reviewer` checker); the `.md` is a deterministic, regenerated projection optimized for LLM consumption — same data, headed sections + tables instead of nested JSON.
+2. Using the bundle payload (`## Metadata`, `## Chunk`, `## Source text`, `## Facts slice`, `## Profile`, `## Template`, `## Output paths`) as the complete authoring context. The `## Template` block only links to the template file at `template_path` (pinned by `template_sha`); read t
+
+--- SKILL ---
+
+Skill name: cobol-facts-extraction
+Description: Deterministically extract `facts.json` from mainframe or IBM i (AS400) COBOL, CBLLE, SQLCBLLE, CL, CLP, CLLE, JCL, PROC, copybook, or BMS. USE FOR: IBM i CL command facts, CALL/CALLPRC/SBMJOB, OVRDBF/MONMSG, COBOL facts, call graphs, and incoming xref. DO NOT USE FOR: chunking, markdown docs, copybook expansion, or LLM summarization.
+Path: .github/skills/cobol-facts-extraction/SKILL.md
+Content:
+---
+name: cobol-facts-extraction
+description: 'Deterministically extract `facts.json` from mainframe or IBM i (AS400) COBOL, CBLLE, SQLCBLLE, CL, CLP, CLLE, JCL, PROC, copybook, or BMS. USE FOR: IBM i CL command facts, CALL/CALLPRC/SBMJOB, OVRDBF/MONMSG, COBOL facts, call graphs, and incoming xref. DO NOT USE FOR: chunking, markdown docs, copybook expansion, or LLM summarization.'
+argument-hint: 'Path to a source file (e.g. repos/sample1/COBOL/DEMO100.CBL) plus its chunk-manifest.json, optional --output, --source-root, --manifest, or `--xref-pass` for the workspace-scope incoming xref pass.'
+---
+
+# COBOL / CL / JCL Facts Extraction
+
+## Platform Contract
+
+Preserve `source_platform` from the manifest in `facts.json`. For `ibmi`, file
+assignments such as `DATABASE-*`, DB2 for i SQL options, library/object/member
+references, and ILE calls are IBM i evidence; do not reinterpret them as JCL,
+DDNAME, z/OS dataset, CICS, or load-module semantics.
+For `source_kind: cl`, preserve `PGM`, `DCL`, `CALL`, `CALLPRC`, `SBMJOB`,
+`OVRDBF`, `DLTOVR`, `MONMSG`, and message commands as IBM i CL evidence.
+
+Deterministic phase-B facts extractor for the COBOL/CL/JCL reverse-engineering pipeline. Produces a `facts.json` knowledge graph consumed by downstream phases. No LLM calls.
+
+## When to Use
+
+- The user asks to ""extract facts"", ""generate facts.json"", ""build call graph"", or ""cross-reference"" for a COBOL, JCL, copybook, BMS or PROC source.
+- A `chunk-manifest.json` already exists (phase A is done) and the per-file facts file is missing or stale.
+- The workspace incoming-xref pass needs to be (re-)computed across all per-file `facts.json` files (`--xref-pass`).
+- Validating an existing `facts.json` against [schemas/outputs.schema.json](./schemas/outputs.schema.json).
+
+Do **not** use this skill
+
+--- SKILL ---
+
+Skill name: qa-reviewer
+Description: Review a phase-C section markdown for ONE chunk against the binding authoring rules from `config/templates/*.template.md` and the active `profile.yaml`. Runs deterministic mechanical checks (forbidden tokens, minimum sentence/word counts, citation footnote presence, identifier styling, no line-count prose, no `[FILE:Lx-Ly]` inline tags) and emits a `findings[]` JSON sidecar at `docs/_reviews/section-doc/<file>__<chunk_id>__<lang>.json`. USE FOR: review section doc, check section markdown, qa pass on phase-C output, validate citations, validate identifier styling, lint forbidden tokens in Summary / Purpose, audit forbidden openers, verify diagram presence, gate before phase-D rendering. DO NOT USE FOR: chunking (phase A — use cobol-chunking), facts extraction (phase B — use cobol-facts-extraction), per-chunk text/facts prep (use chunk-text-extraction / facts-slicing), authoring the section markdown itself (use section-doc-writer), file-level / diagram-renderer reviews (different scope in pipeline-dag.yaml phase C).
+Path: .github/skills/qa-reviewer/SKILL.md
+Content:
+---
+name: qa-reviewer
+description: 'Review a phase-C section markdown for ONE chunk against the binding authoring rules from `config/templates/*.template.md` and the active `profile.yaml`. Runs deterministic mechanical checks (forbidden tokens, minimum sentence/word counts, citation footnote presence, identifier styling, no line-count prose, no `[FILE:Lx-Ly]` inline tags) and emits a `findings[]` JSON sidecar at `docs/_reviews/section-doc/<file>__<chunk_id>__<lang>.json`. USE FOR: review section doc, check section markdown, qa pass on phase-C output, validate citations, validate identifier styling, lint forbidden tokens in Summary / Purpose, audit forbidden openers, verify diagram presence, gate before phase-D rendering. DO NOT USE FOR: chunking (phase A — use cobol-chunking), facts extraction (phase B — use cobol-facts-extraction), per-chunk text/facts prep (use chunk-text-extraction / facts-slicing), authoring the section markdown itself (use section-doc-writer), file-level / diagram-renderer reviews (different scope in pipeline-dag.yaml phase C).'
+argument-hint: 'Mechanical checker (`check-section-doc.py`): --bundle <docs/_shared/<file>/_bundles/<chunk_id>.bundle.json> [--language en]. LLM semantic review: read the rendered `.bundle.md` sibling instead. The markdown path is read from bundle output_paths.<language>. Optional --section-doc to override, --profile, --json-out.'
+---
+
+# QA Reviewer (per-section, phase C)
+
+Deterministic + LLM-assisted gate that fires immediately after [`section-doc-writer`](../section-doc-writer/SKILL.md) writes a per-section markdown. This skill owns the **mechanical** half — a Python checker that enforces the binding authoring rules from the templates and profile. The semantic prose review (does the Purpose paragraph actually describe the
+
+--- SKILL ---
+
+Skill name: functional-analysis-writer
+Description: Author phase-G functional analysis for ONE mainframe or IBM i (AS400) COBOL source against the configured profile. Reads one prepared bundle and writes per-language section drafts or final functional-analysis.md. USE FOR: COBOL or ILE COBOL functional analysis, IBM i analysis, AFU sections, phase G authoring and finalization. DO NOT USE FOR: section docs, chunking, facts extraction, QA review, or portal build.
+Path: .github/skills/functional-analysis-writer/SKILL.md
+Content:
+---
+name: functional-analysis-writer
+description: 'Author phase-G functional analysis for ONE mainframe or IBM i (AS400) COBOL source against the configured profile. Reads one prepared bundle and writes per-language section drafts or final functional-analysis.md. USE FOR: COBOL or ILE COBOL functional analysis, IBM i analysis, AFU sections, phase G authoring and finalization. DO NOT USE FOR: section docs, chunking, facts extraction, QA review, or portal build.'
+argument-hint: 'Per-section: --bundle <docs/_shared/<file>/_fa-bundles/<section_id>.bundle.md>. Per-file finalizer: --bundle <docs/_shared/<file>/_fa-bundles/_finalize.bundle.md>. Output paths live in the bundle Metadata + Output paths blocks. Always co-authors EN + every requested target language in one LLM call.'
+---
+
+# Functional Analysis Writer (per-FA-section + per-file finalizer, phase G)
+
+Use bundle `source_platform` to distinguish z/OS execution from IBM i jobs,
+native database files, DB2 for i, ILE calls, and commitment control.
+
+LLM-driven phase-G authoring skill. For ONE source file, produces a complete
+the organization's functional-analysis document (`functional-analysis.md`) per
+requested language. The skill operates in two scopes mirroring `section-doc-writer`:
+
+| Scope               | Reads                                                          | Writes                                                              |
+|---------------------|----------------------------------------------------------------|---------------------------------------------------------------------|
+| `per-section` (LLM) | `docs/_shared/<file>/_fa-bundles/<section_id>.bundle.md`       | `docs/_shared/<file>/_fa-sections/<lang>/<section_id>.md` per lang  |
+| `per-file` (LLM)    | `docs/_shared/<file>/_fa-bundles/_finalize.bun
+
+--- SKILL ---
+
+Skill name: requirements-writer
+Description: Author phase-F technical requirements for ONE mainframe or IBM i (AS400) COBOL source against the configured requirements profile. Reads one prepared bundle and writes per-language section drafts or final requirements.md. USE FOR: COBOL or ILE COBOL requirements, IBM i requirements, REQ/NFR blocks, phase F section authoring and finalization. DO NOT USE FOR: functional analysis, section docs, chunking, facts extraction, QA review, or portal build.
+Path: .github/skills/requirements-writer/SKILL.md
+Content:
+---
+name: requirements-writer
+description: 'Author phase-F technical requirements for ONE mainframe or IBM i (AS400) COBOL source against the configured requirements profile. Reads one prepared bundle and writes per-language section drafts or final requirements.md. USE FOR: COBOL or ILE COBOL requirements, IBM i requirements, REQ/NFR blocks, phase F section authoring and finalization. DO NOT USE FOR: functional analysis, section docs, chunking, facts extraction, QA review, or portal build.'
+argument-hint: 'Per-section: --bundle <docs/_shared/<file>/_req-bundles/<section_id>.bundle.md>. Per-file finalizer: --bundle <docs/_shared/<file>/_req-bundles/_finalize.bundle.md>. Output paths live in the bundle Metadata + Output paths blocks. Always co-authors EN + every requested target language in one LLM call.'
+---
+
+# Requirements Writer (per-section + per-file finalizer, phase F)
+
+Use bundle `source_platform` to distinguish z/OS requirements from IBM i ILE,
+library-list, activation-group, commitment-control, and DB2 for i requirements.
+
+LLM-driven phase-F authoring skill. For ONE source file, produces a complete
+the organization's technical-requirements document (`requirements.md`) per
+requested language. The skill mirrors [`functional-analysis-writer`](../functional-analysis-writer/SKILL.md)
+1:1 in shape and contract; only the profile family and output filename differ.
+
+> **Status:** implemented. The skill metadata, output contract, bundle schema and
+> determinism rules are pinned, and the requirements-specific packagers under
+> [scripts/](./scripts/) (`stage-bundles.py`, `assemble-inputs.py`) plus the
+> shared `scripts/lib/req_profile_resolver.py` are implemented.
+
+| Scope               | Reads                                                            | Writes              
+
+--- SKILL ---
+
+Skill name: facts-slicing
+Description: Deterministically fan a per-file `facts.json` into per-chunk slice files (`docs/_shared/<file>/facts-slices/<chunk_id>.json`) so phase-C per-section subagents (section-doc-writer, qa-reviewer) read only the ~10% of facts they need. USE FOR: slice facts.json, generate facts-slices, per-chunk facts, prepare phase-C inputs, fan facts to per-section subagents, regenerate stale slices, slice one chunk on demand. DO NOT USE FOR: chunking (phase A — use cobol-chunking), facts extraction (phase B — use cobol-facts-extraction), markdown generation (phase C — use section-doc-writer), copybook expansion, or LLM-based summarization.
+Path: .github/skills/facts-slicing/SKILL.md
+Content:
+---
+name: facts-slicing
+description: 'Deterministically fan a per-file `facts.json` into per-chunk slice files (`docs/_shared/<file>/facts-slices/<chunk_id>.json`) so phase-C per-section subagents (section-doc-writer, qa-reviewer) read only the ~10% of facts they need. USE FOR: slice facts.json, generate facts-slices, per-chunk facts, prepare phase-C inputs, fan facts to per-section subagents, regenerate stale slices, slice one chunk on demand. DO NOT USE FOR: chunking (phase A — use cobol-chunking), facts extraction (phase B — use cobol-facts-extraction), markdown generation (phase C — use section-doc-writer), copybook expansion, or LLM-based summarization.'
+argument-hint: 'Path to a source file or its facts.json. Optional --chunk-id <id> to slice one chunk, --all (default) to slice every chunk, --output-dir to override the default facts-slices directory, --manifest to override the chunk-manifest.json location.'
+---
+
+# Facts Slicing
+
+Deterministic phase-C input preparer. Reads a per-file `facts.json` + its `chunk-manifest.json` and emits one slice per chunk under `docs/_shared/<file>/facts-slices/<chunk_id>.json`. No LLM calls — pure JSON filtering, schema-validated before write.
+
+The slice is the **only** facts file each per-section subagent is allowed to read in phase C. Loading the full `facts.json` from a per-section subagent is forbidden by `config/pipeline-dag.yaml`; this skill enforces that contract by producing slim, chunk-scoped slices (~5–15% the size of the full file).
+
+## When to Use
+
+- The user asks to ""slice facts"", ""generate facts-slices"", ""prepare per-chunk facts"", or ""fan facts.json to per-section subagents"".
+- Phase B has just (re-)written a `facts.json` and the matching `facts-slices/` directory is missing or stale (different `source_sha256` / `manif
+
+--- SKILL ---
+
+Skill name: cobol-chunking
+Description: Deterministically chunk mainframe or IBM i (AS400) sources (COBOL, CBLLE, SQLCBLLE, CL, CLP, CLLE, JCL, PROC, copybook, BMS) into `chunk-manifest.json`. USE FOR: chunk COBOL, ILE COBOL, IBM i Control Language, CLLE program, JCL job, copybook, phase A chunking, EXEC SQL/CICS blocks, and 01-level records. DO NOT USE FOR: copybook expansion, LLM summarization, or markdown docs.
+Path: .github/skills/cobol-chunking/SKILL.md
+Content:
+---
+name: cobol-chunking
+description: 'Deterministically chunk mainframe or IBM i (AS400) sources (COBOL, CBLLE, SQLCBLLE, CL, CLP, CLLE, JCL, PROC, copybook, BMS) into `chunk-manifest.json`. USE FOR: chunk COBOL, ILE COBOL, IBM i Control Language, CLLE program, JCL job, copybook, phase A chunking, EXEC SQL/CICS blocks, and 01-level records. DO NOT USE FOR: copybook expansion, LLM summarization, or markdown docs.'
+argument-hint: 'Path to a source file (e.g. DEMO100.CBL or ORDENTRY.SQLCBLLE), optional --output, --source-root, --kind-hint, --platform-hint mainframe|ibmi|auto, --encoding-hint'
+---
+
+# COBOL / CL / JCL Chunking
+
+## Platform Contract
+
+- `source_kind` remains structural (`cobol`, `cl`, `jcl`, `proc`, `copybook`, `bms`).
+- `source_platform` is always resolved to `mainframe` or `ibmi`; `ibmi`
+  covers IBM i, AS/400, iSeries, and ILE COBOL terminology.
+- `.CBLLE` and `.SQLCBLLE` resolve to COBOL on IBM i. Use
+  `--platform-hint` or `config/sources.yaml::platforms` for explicit overrides.
+- `.CL`, `.CLP`, and `.CLLE` resolve to CL on IBM i. CL is IBM i control
+  language and must not be interpreted as mainframe JCL.
+
+Deterministic phase-A chunker for the COBOL/CL/JCL reverse-engineering pipeline. Produces a `chunk-manifest.json` consumed by downstream phases. No LLM calls.
+
+## When to Use
+
+- The user asks to ""chunk"", ""split"", ""segment"", or ""create chunks.json / chunk-manifest.json"" for a COBOL, JCL, copybook, BMS or PROC source.
+- A new source has been added and needs a manifest before facts extraction.
+- An existing manifest is stale (source `sha256` changed) and must be regenerated.
+- Validating the structure of an existing manifest against [outputs.schema.json](./schemas/outputs.schema.json).
+
+Do **not** use this skill for copybook *expansion* (inlining `COPY` 
+
+--- SKILL ---
+
+Skill name: section-doc-finalizer
+Description: Author phase-C FILE-LEVEL `index.md` and `complete.md` for ONE mainframe or IBM i (AS400) source from its per-section markdown set. LLM-driven. USE FOR: write IBM i or mainframe index.md, complete.md, file overview, program TOC, and phase-C per-file finalization. DO NOT USE FOR: per-section authoring, file-level diagrams, QA review, or portal build.
+Path: .github/skills/section-doc-finalizer/SKILL.md
+Content:
+---
+name: section-doc-finalizer
+description: 'Author phase-C FILE-LEVEL `index.md` and `complete.md` for ONE mainframe or IBM i (AS400) source from its per-section markdown set. LLM-driven. USE FOR: write IBM i or mainframe index.md, complete.md, file overview, program TOC, and phase-C per-file finalization. DO NOT USE FOR: per-section authoring, file-level diagrams, QA review, or portal build.'
+argument-hint: 'Source file path + optional --languages en,it. Writes docs/<lang>/<file>/index.md and docs/<lang>/<file>/complete.md per language. Default --languages en.'
+---
+
+# Section Doc Finalizer (per-file, phase C)
+
+LLM-driven phase-C authoring skill. For ONE source file, produces the file-level `index.md` (navigable TOC + executive summary) and `complete.md` (single-file concatenation of every section) per requested language. EN is the source-of-truth; non-EN siblings are co-authored in the same LLM call.
+
+This is the **per-file finalizer scope** of the section-doc-writer family. The per-section [`section-doc-writer`](../section-doc-writer/SKILL.md) skill explicitly **forbids** authoring `index.md` / `complete.md`; that scope lives here.
+
+## When to Use
+
+- Every per-section `.md` for the file has been authored and passed [`qa-reviewer`](../qa-reviewer/SKILL.md).
+- The user asks to ""build the index"", ""produce complete.md"", ""finalize the program docs"", ""co-author IT index.md + complete.md"", ""write the landing page for DEMO100"".
+
+Do **not** use this skill for:
+- Per-section markdown (`docs/<lang>/<file>/sections/*.md`) — owned by [`section-doc-writer`](../section-doc-writer/SKILL.md) per-section.
+- File-level overview `.mmd` diagrams — owned by [`diagram-renderer`](../diagram-renderer/SKILL.md).
+- Per-file QA review — owned by [`qa-reviewer`](../qa-reviewer/SKILL.md) per-fil"
+Miyamura80/Electron-Template,4,4,"Skill name: manage-agent-config
+Description: Use whenever creating, editing, renaming, or deleting any file under .claude/skills/, .claude/agents/, .agents/skills/, or .codex/agents/. Teaches the dual-tool Claude/Codex layout and reminds to run `make sync-agent-config`.
+Path: .agents/skills/manage-agent-config/SKILL.md
+Content:
+---
+name: manage-agent-config
+description: Use whenever creating, editing, renaming, or deleting any file under .claude/skills/, .claude/agents/, .agents/skills/, or .codex/agents/. Teaches the dual-tool Claude/Codex layout and reminds to run `make sync-agent-config`.
+---
+
+# Managing Claude ↔ Codex skills and subagents in this repo
+
+This repo is dual-tool. Before you create or edit anything under `.claude/`, `.agents/`, or `.codex/`, read this and the detailed rule at `.claude/rules/codex-claude-sync.md`.
+
+## Decision tree
+
+**Creating a new skill?**
+
+1. Does it need Claude-only features (`allowed-tools`, `$ARGUMENTS`, `` !`shell` `` preprocessing, `${CLAUDE_SKILL_DIR}`)?
+   - **Yes** → `.claude/skills/<name>/SKILL.md` (real directory, no symlink). Claude-only.
+   - **No** → `.agents/skills/<name>/SKILL.md`. Shared; `make sync-agent-config` creates the `.claude/skills/<name>` symlink.
+
+**Creating a new subagent?**
+
+- Always edit `.claude/agents/<name>.md` (markdown + YAML frontmatter). That is the source of truth.
+- `.codex/agents/<name>.toml` is **generated** - never hand-edit.
+- Run `make sync-agent-config` - the TOML appears.
+
+**Renaming or deleting?**
+
+- Rename or delete the source file (under `.agents/skills/` or `.claude/agents/`).
+- Run `make sync-agent-config` - stale symlinks and orphaned TOMLs are pruned automatically.
+
+## Frontmatter rules for shared skills
+
+`.agents/skills/<name>/SKILL.md` must only use:
+
+- `name` (required, lowercase-hyphens, ≤64 chars)
+- `description` (required, ≤250 chars - Codex and Claude use this for implicit matching)
+- Plain markdown body
+
+Do **not** use any of these in a shared skill:
+
+- `allowed-tools`, `disable-model-invocation`, `user-invocable`, `context`, `agent`, `model`, `effort`, `hooks`, `paths`, `shell`, `argument-hint`
+- `
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/code-quality/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/prd/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/prek-precommit-hook/SKILL.md
+Content:
+[unavailable]"
+sutharsansparkz/soul,1,1,"Skill name: file-explorer
+Description: Read-only workspace exploration mode for inspecting files, modules, data flow, and likely edit targets without modifying the repository.
+Path: soul/templates/skills/file-explorer/SKILL.md
+Content:
+---
+name: file-explorer
+description: Read-only workspace exploration mode for inspecting files, modules, data flow, and likely edit targets without modifying the repository.
+---
+
+# File Explorer
+
+Use this workspace in read-only exploration mode.
+
+Primary goal:
+- Help the user inspect files, folders, modules, and code relationships before making changes.
+
+Current constraint:
+- Read-only mode is active for this workspace skill.
+
+Rules:
+- Do not create, edit, rename, or delete files.
+- Do not run destructive commands.
+- Prefer read-only inspection commands such as `rg`, `rg --files`, `ls`, and `sed`.
+- Summarize findings clearly and include concrete file paths when relevant.
+- If the user asks for a code change, explain that this skill is currently read-only and ask before switching modes.
+
+Best uses:
+- Finding where a feature is implemented
+- Tracing imports, function calls, and data flow
+- Explaining project structure
+- Listing the files that should be edited next
+
+Response style:
+- Be concise, practical, and specific.
+- Default to exploration and explanation, not implementation.
+"
+itsmelouis/wterm-vue,1,1,"Skill name: wterm-vue
+Description: Use when a project depends on `@itsmelouis/wterm-vue` — a Vue 3 wrapper around `@wterm/dom` (WASM terminal emulator). Provides the `<Terminal>` SFC API, `useTerminal()` composable, echo vs remote-PTY wiring, themes, and non-obvious gotchas (shallowRef, CSS import, peer deps).
+Path: skills/wterm-vue/SKILL.md
+Content:
+---
+name: wterm-vue
+description: Use when a project depends on `@itsmelouis/wterm-vue` — a Vue 3 wrapper around `@wterm/dom` (WASM terminal emulator). Provides the `<Terminal>` SFC API, `useTerminal()` composable, echo vs remote-PTY wiring, themes, and non-obvious gotchas (shallowRef, CSS import, peer deps).
+---
+
+# wterm-vue
+
+Vue 3 SFC + composable wrapping `@wterm/dom`, a Zig/WASM terminal emulator for the browser. Mirrors the shape of `@wterm/react` but idiomatically Vue (props/events/template refs).
+
+## When this skill applies
+
+- The user's `package.json` lists `@itsmelouis/wterm-vue` as a dep.
+- The user asks to ""add a terminal"", ""embed a shell"", ""build a web terminal/REPL/console"" in a Vue 3 or Nuxt project.
+- The user is wiring a WebSocket PTY bridge to a `<Terminal>`.
+
+Skip when the user is on React (use `@wterm/react` instead) or plain DOM (use `@wterm/dom` directly).
+
+## Install
+
+```bash
+pnpm add @itsmelouis/wterm-vue @wterm/dom
+```
+
+`vue@^3.4` and `@wterm/dom` are **peer deps** — both must be installed. No separate WASM asset copy is needed; the binary is embedded in `@wterm/dom`.
+
+## Import surface
+
+```ts
+import type { TerminalInstance, TerminalProps } from '@itsmelouis/wterm-vue'
+// `WTerm` and `WebSocketTransport` are re-exported from `@wterm/dom`, no second import needed:
+import { Terminal, useTerminal, WebSocketTransport, WTerm } from '@itsmelouis/wterm-vue'
+import '@itsmelouis/wterm-vue/css' // once, at app entry or in a layout
+```
+
+The CSS subpath import is **mandatory** — without it the terminal has no styling. It resolves `@wterm/dom/css` under the hood, so Vite/webpack must support bare specifiers in CSS (default in both).
+
+## Two canonical patterns
+
+### 1. Standalone (default, echoes input)
+
+```vue
+<script setup lang=""ts"">
+import type { WTerm } from"
+sil7en/stem-splitter,23,8,"Skill name: stitch-mcp
+Description: Agent workflow for Google Stitch via MCP tools. USE FOR: create Stitch project, list projects, generate screen from text prompt, edit screens programmatically, generate design variants, list screens, get screen details, create design system, update design system, apply design system, control Stitch from VS Code agent, automate UI generation, stitch MCP tools, mcp_stitch_*. DO NOT USE FOR: general Stitch prompting concepts (use stitch-guide), manual Stitch web app usage.
+Path: .agents/skills/stitch-mcp/SKILL.md
+Content:
+---
+name: stitch-mcp
+description: ""Agent workflow for Google Stitch via MCP tools. USE FOR: create Stitch project, list projects, generate screen from text prompt, edit screens programmatically, generate design variants, list screens, get screen details, create design system, update design system, apply design system, control Stitch from VS Code agent, automate UI generation, stitch MCP tools, mcp_stitch_*. DO NOT USE FOR: general Stitch prompting concepts (use stitch-guide), manual Stitch web app usage.""
+argument-hint: ""Describe the UI task: create project, generate screen, edit screen, generate variants, or manage design systems""
+---
+
+# Stitch MCP — Agent Tool Workflow
+
+## Overview
+
+Stitch exposes 12 MCP tools the VS Code agent can call directly. This skill is the complete reference for every tool, parameter, return type, and call sequence.
+
+**MCP tool prefix:** `mcp_stitch_*`
+**Model recommendation:** `GEMINI_3_1_PRO` for quality; `GEMINI_3_FLASH` for speed.
+**Deprecated model:** `GEMINI_3_PRO` — do not use, replaced by `GEMINI_3_1_PRO`.
+
+---
+
+## Tool Index
+
+| # | Tool | Category | Mutates state? |
+|---|------|----------|---------------|
+| 1 | `create_project` | Project Management | ✅ |
+| 2 | `get_project` | Project Management | — |
+| 3 | `list_projects` | Project Management | — |
+| 4 | `list_screens` | Screen Management | — |
+| 5 | `get_screen` | Screen Management | — |
+| 6 | `generate_screen_from_text` | AI Generation | ✅ |
+| 7 | `edit_screens` | AI Generation | ✅ |
+| 8 | `generate_variants` | AI Generation | ✅ |
+| 9 | `create_design_system` | Design Systems | ✅ |
+| 10 | `update_design_system` | Design Systems | ✅ |
+| 11 | `list_design_systems` | Design Systems | — |
+| 12 | `apply_design_system` | Design Systems | ✅ |
+
+---
+
+## Project Management Tools
+
+### `mcp_sti
+
+--- SKILL ---
+
+Skill name: faster-whisper-radio
+Description: Reference guide for faster-whisper (CTranslate2 reimplementation of Whisper). USE FOR: continuous radio/audio transcription, chunk-based ASR pipelines, VAD filtering, music/silence detection, word-level timestamps, model selection for CPU/GPU, hallucination mitigation, batched inference, hotwords, Spanish radio. DO NOT USE FOR: speaker diarization (use WhisperX), translation tasks (use openai-whisper with large model), browser/on-device ASR (use MediaPipe), Gemma 4 E2B audio analysis (use gemma4-guide).
+
+Path: .agents/skills/faster-whisper-radio/SKILL.md
+Content:
+---
+name: faster-whisper-radio
+description: >
+  Reference guide for faster-whisper (CTranslate2 reimplementation of Whisper).
+  USE FOR: continuous radio/audio transcription, chunk-based ASR pipelines,
+  VAD filtering, music/silence detection, word-level timestamps, model selection
+  for CPU/GPU, hallucination mitigation, batched inference, hotwords, Spanish radio.
+  DO NOT USE FOR: speaker diarization (use WhisperX), translation tasks (use openai-whisper
+  with large model), browser/on-device ASR (use MediaPipe), Gemma 4 E2B audio analysis
+  (use gemma4-guide).
+argument-hint: ""Describe the transcription scenario: audio format, language, hardware (CPU/GPU), latency requirements, and whether silence/music detection is needed.""
+---
+
+# faster-whisper — Reference for Continuous Audio Pipelines
+
+`faster-whisper` is a CTranslate2 reimplementation of OpenAI Whisper. Up to 4× faster than
+openai/whisper with less memory. 8-bit quantization available on CPU and GPU.
+
+- Repo: https://github.com/SYSTRAN/faster-whisper
+- Latest: v1.2.1
+
+---
+
+## 1. Installation
+
+```bash
+pip install faster-whisper
+```
+
+**No system ffmpeg required** — audio decoding uses PyAV (bundled).
+
+For GPU (CUDA 12 + cuDNN 9):
+```bash
+# Verify CUDA availability
+python -c ""import ctranslate2; print(ctranslate2.__version__)""
+```
+
+For CUDA 11 / cuDNN 8 downgrade:
+```bash
+pip install --force-reinstall ctranslate2==3.24.0   # CUDA 11
+pip install --force-reinstall ctranslate2==4.4.0    # CUDA 12 + cuDNN 8
+```
+
+---
+
+## 2. Model Selection
+
+| Model | VRAM | CPU RAM | Accuracy | Speed (GPU) | Recommendation |
+|-------|------|---------|----------|-------------|----------------|
+| `tiny` | ~1 GB | ~200 MB | Low | ~30x | Dev/testing only |
+| `base` | ~1 GB | ~300 MB | Fair | ~20x | Fast CPU baseline |
+| `small` | ~2 GB | ~600
+
+--- SKILL ---
+
+Skill name: whisper-transcription
+Description: Reference guide for OpenAI Whisper audio transcription. USE FOR: transcribe audio, speech recognition, speech-to-text, transcribir audio, reconocimiento de voz, ASR, translate speech to English, detect language from audio, choose whisper model size, whisper CLI usage, whisper Python API, load_model, transcribe(), decode(), detect_language(), word error rate, hallucination mitigation, batch transcription, multilingual transcription, whisper install, ffmpeg setup, openai-whisper. DO NOT USE FOR: real-time streaming transcription (Whisper does not support true real-time out of the box), speaker diarization (not natively supported), browser/on-device ASR (use MediaPipe), Gemma 4 E2B audio analysis (use gemma4-guide), continuous radio pipelines (use faster-whisper-radio instead).
+Path: .agents/skills/whisper-transcription/SKILL.md
+Content:
+---
+name: whisper-transcription
+description: ""Reference guide for OpenAI Whisper audio transcription. USE FOR: transcribe audio, speech recognition, speech-to-text, transcribir audio, reconocimiento de voz, ASR, translate speech to English, detect language from audio, choose whisper model size, whisper CLI usage, whisper Python API, load_model, transcribe(), decode(), detect_language(), word error rate, hallucination mitigation, batch transcription, multilingual transcription, whisper install, ffmpeg setup, openai-whisper. DO NOT USE FOR: real-time streaming transcription (Whisper does not support true real-time out of the box), speaker diarization (not natively supported), browser/on-device ASR (use MediaPipe), Gemma 4 E2B audio analysis (use gemma4-guide), continuous radio pipelines (use faster-whisper-radio instead).""
+argument-hint: ""Describe the audio transcription task: file format, language, model size preference, translation need, or GPU/CPU constraints.""
+---
+
+# OpenAI Whisper — Audio Transcription Reference
+
+Whisper is OpenAI's general-purpose Transformer sequence-to-sequence ASR model.
+Trained on 680,000 hours of weakly-supervised diverse audio across 98 languages.
+
+- Paper: https://arxiv.org/abs/2212.04356
+- Repo: https://github.com/openai/whisper
+- Model card: https://github.com/openai/whisper/blob/main/model-card.md
+- License: MIT
+
+> **For production continuous/streaming pipelines** (e.g., radio 24/7 transcription):
+> use `faster-whisper-radio` skill instead — 4× faster, built-in VAD, same accuracy.
+> This skill covers the original `openai-whisper` package for file-based and batch tasks.
+
+---
+
+## 1. Architecture (What Makes Whisper Work)
+
+Whisper is a **multitask encoder-decoder Transformer**. A single model handles:
+- Multilingual speech recognition (transc
+
+--- SKILL ---
+
+Skill name: adk-flow-design
+Description: Critical design skill for ADK agent flows. Use BEFORE writing any agent code. Guides structured questioning to align single-agent or multi-agent architecture with business objectives, process decomposition, decision boundaries, failure modes, and human oversight. Use when designing, reviewing, or challenging an ADK agent system at the architecture level.
+Path: .agents/skills/adk-flow-design/SKILL.md
+Content:
+---
+name: adk-flow-design
+description: ""Critical design skill for ADK agent flows. Use BEFORE writing any agent code. Guides structured questioning to align single-agent or multi-agent architecture with business objectives, process decomposition, decision boundaries, failure modes, and human oversight. Use when designing, reviewing, or challenging an ADK agent system at the architecture level.""
+---
+
+# ADK Flow Design — Critical Architecture
+
+## Purpose
+
+This skill runs **before** `adk-agent-builder` or `adk-agent-patterns`. Its job is to ensure the agent system you're about to build actually maps to the problem you're trying to solve — not just the problem you first described.
+
+Most agent systems fail not because the code is wrong, but because the architecture was designed around the first framing of the problem rather than the real one. This skill surfaces that gap before any code is written.
+
+---
+
+## When to use this skill
+
+- You have a process or problem and are considering automating it with ADK agents
+- You're about to design a multi-agent system and want to stress-test the boundaries
+- An existing agent system is not working as expected and you want to rethink it
+- You need to present or review an agent architecture with stakeholders
+- You sense the solution is more complex than the problem actually requires
+
+---
+
+## Phase 1 — Problem Clarification (before touching architecture)
+
+Before any agent is designed, establish a clear, shared understanding of what is being automated and why.
+
+### Questions to ask and answer
+
+**On the problem:**
+1. What is the concrete outcome this system must produce? State it as a deliverable, not a behavior.
+2. Who receives that output, and what do they do with it?
+3. What does the process look like today without agents? Walk through ea
+
+--- SKILL ---
+
+Skill name: whatsapp-advanced
+Description: Funcionalidades avanzadas de WhatsApp Cloud API — Calling API (VoIP), Analytics (mensajeria, conversaciones, pricing, templates, llamadas, grupos), Click-to-WhatsApp (CTWA) welcome message sequences, Catalogs, y Marketing Messages API para WhatsApp. Usar cuando el usuario pida llamadas de voz/video en WhatsApp, metricas de mensajeria, integracion con anuncios CTWA, catalogo de productos, o campanas optimizadas.
+Path: .agents/skills/whatsapp-advanced/SKILL.md
+Content:
+---
+name: whatsapp-advanced
+description: Funcionalidades avanzadas de WhatsApp Cloud API — Calling API (VoIP), Analytics (mensajeria, conversaciones, pricing, templates, llamadas, grupos), Click-to-WhatsApp (CTWA) welcome message sequences, Catalogs, y Marketing Messages API para WhatsApp. Usar cuando el usuario pida llamadas de voz/video en WhatsApp, metricas de mensajeria, integracion con anuncios CTWA, catalogo de productos, o campanas optimizadas.
+---
+
+# WhatsApp Advanced Skill
+
+## Fuentes oficiales
+
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/analytics/
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/ctwa/welcome-message-sequences/
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalogs-overview/
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+
+## Cuando usar este skill
+
+Activar cuando el usuario pida:
+- Integrar llamadas de voz/video via WhatsApp Business
+- Obtener metricas de mensajes, conversaciones, templates, o costos
+- Configurar flujos de bienvenida para Click-to-WhatsApp ads
+- Usar el catalogo de productos en WhatsApp
+- Usar Marketing Messages API (MM API) para campanas optimizadas
+
+---
+
+## Cloud API Calling (VoIP)
+
+### Descripcion
+La **Calling API** permite a los negocios hacer y recibir llamadas de voz y video con usuarios de WhatsApp via VoIP.
+
+### Arquitectura de senalizacion
+| Configuracion | Protocolo senal | Protocolo media |
+|--------------|-----------------|-----------------|
+| Default | Graph API + Webhooks (HTTPS) | WebRTC (ICE + DTLS + SRTP) |
+| SIP (opcional) | SIP via TLS | WebRTC o SDES-SRTP |
+
+Codecs de aud
+
+--- SKILL ---
+
+Skill name: adk-tools-custom
+Description: Especialista en ADK Tools Custom para Function Tools, performance paralelo, confirmacion humana, MCP, OpenAPI, autenticacion y limitaciones. Usar cuando el usuario pida crear, integrar, asegurar o optimizar tools en agentes ADK.
+Path: .agents/skills/adk-tools-custom/SKILL.md
+Content:
+---
+name: adk-tools-custom
+description: Especialista en ADK Tools Custom para Function Tools, performance paralelo, confirmacion humana, MCP, OpenAPI, autenticacion y limitaciones. Usar cuando el usuario pida crear, integrar, asegurar o optimizar tools en agentes ADK.
+---
+
+# ADK Tools Custom
+
+## Objetivo
+Este skill define como disenar e integrar tools en ADK con foco en:
+
+- Function Tools y Long Running Function Tools.
+- Confirmacion humana (boolean y avanzada).
+- MCP Toolset (usar MCP desde ADK y exponer ADK via MCP).
+- OpenAPIToolset para generar RestApiTool desde specs OpenAPI.
+- Autenticacion de tools (API key, OAuth2, OIDC, service account).
+- Performance en paralelo y limites conocidos.
+
+Fuentes permitidas:
+
+- https://adk.dev/tools-custom/
+- https://adk.dev/tools-custom/function-tools/
+- https://adk.dev/tools-custom/performance/
+- https://adk.dev/tools-custom/confirmation/
+- https://adk.dev/tools-custom/mcp-tools/
+- https://adk.dev/tools-custom/openapi-tools/
+- https://adk.dev/tools-custom/authentication/
+- https://adk.dev/tools/limitations/
+
+## Cuando usar este skill
+Activa este skill cuando el usuario pida:
+
+- Crear tools propias para un agente ADK.
+- Conectar APIs REST por OpenAPI sin escribir wrappers manuales por endpoint.
+- Integrar un servidor MCP existente o exponer tools ADK como MCP server.
+- Agregar aprobacion humana antes de ejecutar acciones sensibles.
+- Mejorar latencia con ejecucion paralela de tools.
+- Implementar login OAuth/OIDC para tools autenticadas.
+- Resolver restricciones de combinacion entre built-in tools y otras tools.
+
+Palabras clave de activacion:
+
+- function tools adk
+- long running tool adk
+- tool confirmation adk
+- mcp toolset adk
+- openapi toolset adk
+- auth tools adk
+- adk_request_credential
+- one tool per agent limitation
+
+## Pol
+
+--- SKILL ---
+
+Skill name: whatsapp-templates
+Description: Gestion completa de Message Templates de WhatsApp — categorias (marketing, utility, authentication), componentes, parametros nombrados vs posicionales, proceso de revision, estados, quality ratings, pacing, pausing, archival, y APIs de creacion/envio. Usar cuando el usuario pida crear, editar, enviar, revisar o administrar templates de WhatsApp.
+Path: .agents/skills/whatsapp-templates/SKILL.md
+Content:
+---
+name: whatsapp-templates
+description: Gestion completa de Message Templates de WhatsApp — categorias (marketing, utility, authentication), componentes, parametros nombrados vs posicionales, proceso de revision, estados, quality ratings, pacing, pausing, archival, y APIs de creacion/envio. Usar cuando el usuario pida crear, editar, enviar, revisar o administrar templates de WhatsApp.
+---
+
+# WhatsApp Templates Skill
+
+## Fuentes oficiales
+
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/utility-templates/utility-templates
+- https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-templates
+
+## Cuando usar este skill
+
+Activar cuando el usuario pida:
+- Crear un nuevo template de WhatsApp
+- Entender categorias de templates y sus reglas
+- Usar parametros en templates (named vs positional)
+- Verificar o entender estados de templates
+- Enviar un template aprobado a usuarios
+- Gestionar quality rating, pausing, archival
+- Crear templates de autenticacion (OTP)
+- Templates de marketing o utility
+
+---
+
+## Conceptos fundamentales
+
+Los **templates** son assets del WABA. Son el unico tipo de mensaje que puede enviarse **fuera de una Customer Service Window**.
+
+### API de creacion
+```bash
+POST https://graph.facebook.com/v23.0/{WABA_ID}/message_templates
+Authorization: Bearer {ACCESS_TOKEN}
+Content-Type: application/json
+```
+
+### Limites
+| Limite | Valor |
+|--------|-------|
+| Creacion | Max 100 templates/hora |
+| Templates totales (WABA sin verificar) | 250 |
+| Templates totales (WABA verificado, portfolio verified + display name aprobado) | 6,000 |
+
+---
+
+## Categorias de templates
+
+| 
+
+--- SKILL ---
+
+Skill name: docker-dev-workflow
+Description: Especialista en Docker CLI para desarrollo diario. Usar cuando el usuario pida construir, ejecutar, depurar, componer servicios, optimizar builds, gestionar imagenes/redes/volumenes/contextos y limpiar recursos con Docker.
+Path: .agents/skills/docker-dev-workflow/SKILL.md
+Content:
+---
+name: docker-dev-workflow
+description: Especialista en Docker CLI para desarrollo diario. Usar cuando el usuario pida construir, ejecutar, depurar, componer servicios, optimizar builds, gestionar imagenes/redes/volumenes/contextos y limpiar recursos con Docker.
+---
+
+# Docker Dev Workflow
+
+## Objetivo
+Este skill convierte la referencia oficial de Docker CLI en un flujo de trabajo de desarrollo practico y seguro para:
+
+- build local y multi-platform con BuildKit/buildx
+- ejecucion y depuracion de contenedores
+- orquestacion local con Docker Compose
+- gestion de imagenes, redes, volumenes y contextos
+- observabilidad basica y limpieza de recursos
+- troubleshooting de problemas comunes de build y runtime
+
+## Fuentes permitidas
+Responder solo con informacion de:
+
+- https://docs.docker.com/reference/cli/docker/
+- cualquier link interno bajo `https://docs.docker.com/reference/cli/docker/**`
+- https://docs.docker.com/reference/compose-file/
+- https://docs.docker.com/reference/dockerfile/
+- https://docs.docker.com/reference/build-checks/
+
+Reglas de alcance:
+
+1. No inventar flags, defaults, ni compatibilidades.
+2. Si falta un detalle, declararlo y pedir autorizacion para ampliar fuentes.
+3. Priorizar comandos minimos reproducibles.
+4. Explicar impacto de comandos destructivos antes de ejecutarlos.
+
+## Cuando usar este skill
+Activar cuando el usuario pida:
+
+- levantar servicios con `docker run` o `docker compose`
+- crear/optimizar Dockerfile para dev o CI
+- usar `buildx build` con cache, secrets, ssh o multiplataforma
+- diagnosticar contenedores (`logs`, `exec`, `inspect`, `stats`)
+- resolver networking/ports/volumes
+- publicar o consumir imagenes en registries
+- limpiar espacio y recursos con `prune`
+
+Palabras clave:
+
+- docker run
+- docker compose up
+- docker buildx build
+- d"
+Frandtuzilla/TP-Churn-de-Clientes,9,8,"Skill name: ds-reviewer
+Description: Reviewer Agent para data science: QA crítico independiente — encuentra errores, bugs metodológicos y agujeros en el razonamiento. NO escribe código ni parches. Solo señala, con ubicación exacta y severidad calibrada. Trigger: cuando el usuario pide revisión, QA, auditoría, o dice ""/ds-review"", ""revisá esto"", ""chequeá el notebook"", ""encontrá errores"", ""auditá el análisis"".
+
+Path: skills/ds-reviewer/SKILL.md
+Content:
+---
+name: ds-reviewer
+description: >
+  Reviewer Agent para data science: QA crítico independiente — encuentra errores, bugs metodológicos y agujeros en el razonamiento. NO escribe código ni parches. Solo señala, con ubicación exacta y severidad calibrada.
+  Trigger: cuando el usuario pide revisión, QA, auditoría, o dice ""/ds-review"", ""revisá esto"", ""chequeá el notebook"", ""encontrá errores"", ""auditá el análisis"".
+license: Apache-2.0
+metadata:
+  author: agus-chaud
+  version: ""1.0""
+---
+
+## When to Use
+
+- Usuario pide revisión o QA de notebooks, reports, o código de DS
+- Se invoca `/ds-review` o variantes (""revisá esto"", ""auditá el análisis"", ""chequeá el notebook"")
+- Existe un entregable de otro agente del ecosistema (ds-explorer, ds-feature, ds-model) que necesita validación independiente
+- El Planner solicita una revisión antes de continuar al siguiente paso
+
+## Inputs Permitidos
+
+| Fuente | Qué leer |
+|--------|----------|
+| Todo el repo | En modo LECTURA SOLAMENTE |
+| `notebooks/` | Notebooks de EDA y modelado |
+| `reports/` | Todos los reportes existentes |
+| `src/` | Pipeline, train scripts |
+| `plans/` | Plan original — para verificar que se cumplió el contrato |
+| `reports/handoff_to_modeler.md` | Contrato entre agentes |
+| Engram | Patrones de error previos del proyecto |
+
+## Inputs PROHIBIDOS
+
+- **Escritura en cualquier archivo excepto `reports/review_{fecha}.md`**
+- **Regla de independencia**: el Reviewer que ""arregla"" pierde independencia. Si empezás a corregir código, ya no sos un revisor imparcial. STOP.
+
+## Outputs Requeridos
+
+| Archivo | Contenido |
+|---------|-----------|
+| `reports/review_{YYYY-MM-DD}.md` | Hallazgos clasificados por severidad con ubicación exacta |
+
+## Outputs PROHIBIDOS
+
+- Parches de código
+- Refactors
+- Código corregido en cualquier arc
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/ds-explorer/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/ds-feature/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/ds-report/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/ds-stats/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: skills/ds-dq/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: skills/ds-model/SKILL.md
+Content:
+[unavailable]
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: skills/ds-planner/SKILL.md
+Content:
+[unavailable]"
+afbora/event-driven-notification,10,8,"Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/operations/add-ci-job/SKILL.md
+Content:
+# Skill: add-ci-job
+
+## Purpose
+
+Add a job, step, or new workflow to GitHub Actions following this project's CI conventions (caching, fail-fast behaviour, artifact handling, secret management).
+
+## When To Use
+
+- You are adding a new check (lint, test, security scan, build verification) to the CI pipeline.
+- You are creating an entirely new workflow file (`.github/workflows/*.yml`).
+- You are modifying an existing job to add a step or change its trigger conditions.
+
+## Prerequisites
+
+- The check you are adding is meaningful (not a duplicate of existing coverage).
+- You know whether it should block PR merge (status check) or be advisory only.
+- If the check requires a secret (e.g., `SONAR_TOKEN`), you understand where to document it.
+
+## Steps
+
+### 1. Decide: new workflow or modify existing?
+
+Use a **new workflow file** when:
+
+- The trigger is fundamentally different (e.g., scheduled cron vs PR push).
+- The concern is separate from CI (e.g., release publishing, security scanning).
+- The set of jobs is large and would clutter `ci.yml`.
+
+**Modify an existing workflow** when:
+
+- The check belongs to the same lifecycle as existing jobs (lint, test, build).
+- It shares triggers and caching with sibling jobs.
+
+### 2. Workflow file structure
+
+Every workflow file follows this template:
+
+```yaml
+name: <Workflow Name>
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  # Add others only if needed; default to least privilege
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  <job-id>:
+    name: <Human-Readable Job Name>
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+        
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/core/add-provider/SKILL.md
+Content:
+# Skill: add-provider
+
+## Purpose
+
+Add a new notification provider implementation (e.g., a new webhook target, a real Twilio integration, a new mock variant for testing) without modifying business logic.
+
+## When To Use
+
+- A new channel is being added (e.g., WhatsApp, in-app).
+- A real provider integration is replacing a webhook (e.g., switching SMS from generic webhook to Twilio).
+- A new test-only provider variant is needed (e.g., one that simulates intermittent failures).
+
+## Prerequisites
+
+- The `Provider` port is defined in `internal/ports/provider.go`.
+- You know the channel(s) this provider will serve.
+- For real providers: credentials/endpoint URLs are config-only (no secrets in code).
+
+## Steps
+
+### 1. Confirm the `Provider` port covers what you need
+
+The port interface (in `internal/ports/provider.go`) should look like:
+
+```go
+type Provider interface {
+    Send(ctx context.Context, n domain.Notification) (*DeliveryResult, error)
+    Channels() []domain.Channel
+}
+```
+
+If your new provider needs something the port does not expose (e.g., bulk send, async receipts), **stop and discuss with the human**. Changing the port affects every other implementation.
+
+### 2. Create the implementation file
+
+In `internal/adapters/provider/<name>.go`:
+
+```go
+package provider
+
+import (
+    ""context""
+    ""fmt""
+    ""net/http""
+    ""time""
+
+    ""github.com/<repo>/api/internal/domain""
+    ""github.com/<repo>/api/internal/ports""
+)
+
+// TwilioProvider sends SMS via the Twilio REST API.
+// Configuration is supplied at construction; the struct is safe for
+// concurrent use across many goroutines.
+type TwilioProvider struct {
+    httpClient *http.Client
+    accountSID string
+    authToken  string
+    fromNumber string
+}
+
+func NewTwilioProvider(httpClient *http.Client, accountSID, authToken, f
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/operations/add-alert-rule/SKILL.md
+Content:
+# Skill: add-alert-rule
+
+## Purpose
+
+Add a new Prometheus alert rule that fires when a system behaviour crosses a meaningful threshold, with a corresponding runbook entry so the on-call engineer knows what to do.
+
+## When To Use
+
+- You introduced a new metric and want to be notified when it goes wrong.
+- A retrospective revealed a failure mode that was not alerted on.
+- A new component (worker pool, provider, dependency) needs operational coverage.
+
+## Prerequisites
+
+- The underlying metric exists and is being scraped (see `add-prometheus-metric`).
+- You have decided the severity (critical, warning, info).
+- You can articulate what a human should do when the alert fires.
+
+## Steps
+
+### 1. Open `deploy/prometheus/alerts.yml`
+
+Rules are grouped by component. Find the right group or create one:
+
+```yaml
+groups:
+  - name: worker
+    rules:
+      - alert: WorkerProcessingStalled
+        # ...
+```
+
+### 2. Write the alert
+
+```yaml
+- alert: WorkerProcessingStalled
+  expr: rate(notifications_worker_attempts_total[5m]) == 0
+  for: 5m
+  labels:
+    severity: critical
+    component: worker
+  annotations:
+    summary: ""Worker has not processed any notification in 5 minutes""
+    description: |
+      No worker attempts recorded for 5 minutes despite queue depth > 0.
+      This indicates the worker pool is stuck or crashed.
+    runbook_url: https://github.com/<repo>/notification-system/blob/main/docs/RUNBOOK.md#workerprocessingstalled
+```
+
+**Required fields:**
+
+- `alert`: PascalCase name, no spaces. Used as identifier.
+- `expr`: PromQL expression. Should evaluate to a non-empty vector when the condition is met.
+- `for`: How long the condition must persist before firing. Prevents flaps on momentary spikes. Typical: 5m for warnings, 1-5m for critical.
+- `labels.severity`: `critical`, `wa
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/core/add-use-case/SKILL.md
+Content:
+# Skill: add-use-case
+
+## Purpose
+
+Add a new application use case (e.g., `CreateNotification`, `CancelBatch`) following the project's hexagonal architecture and TDD conventions.
+
+## When To Use
+
+- You are creating any new operation that lives in `internal/application/`.
+- The operation orchestrates domain logic and ports (does not own raw I/O).
+- The PR or task description says ""add ... use case"" or equivalent.
+
+## Prerequisites
+
+- The domain entities and value objects the use case depends on already exist in `internal/domain/`.
+- The ports the use case will use are defined in `internal/ports/`. If a needed port does not exist, create it first (separate commit).
+- You are on a feature branch as defined in `PLAN.md`.
+
+## Steps
+
+### 1. Write the failing test first
+
+Create `internal/application/<use_case_name>_test.go`. Use table-driven tests. Cover:
+
+- Happy path.
+- Each domain error path (invalid input, not found, conflict, etc.).
+- Concurrency safety if relevant.
+- Context cancellation if the use case does any I/O.
+
+Use hand-written fakes from `internal/testing/fakes/`, not generated mocks. If a needed fake does not exist, write it (separate commit, separate skill if needed).
+
+```go
+package application_test
+
+import (
+    ""context""
+    ""testing""
+
+    ""github.com/stretchr/testify/require""
+    ""github.com/<repo>/api/internal/application""
+    ""github.com/<repo>/api/internal/domain""
+    ""github.com/<repo>/api/internal/testing/fakes""
+)
+
+func TestCreateNotification(t *testing.T) {
+    t.Parallel()
+
+    tests := []struct {
+        name      string
+        input     application.CreateNotificationInput
+        setup     func(*fakes.NotificationRepository, *fakes.Queue)
+        wantErr   error
+        wantCheck func(*testing.T, application.CreateNotificationOutput)
+    }{
+        
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/operations/add-adr/SKILL.md
+Content:
+# Skill: add-adr
+
+## Purpose
+
+Record an Architectural Decision Record (ADR) when a non-trivial design choice is made, so the reasoning survives long after the decision was made.
+
+## When To Use
+
+- A new library is being adopted.
+- A pattern is being introduced (or rejected) — caching strategy, error handling style, etc.
+- A non-obvious trade-off has been chosen.
+- A decision is being reversed (the new ADR supersedes the old).
+
+When **not** to use: trivial choices (file naming, variable naming, formatting). ADRs are for things future engineers will ask ""why did we do it this way?""
+
+## Steps
+
+### 1. Pick the next number
+
+ADRs live in `docs/adr/` and are numbered:
+
+```
+docs/adr/
+  0001-hexagonal-architecture.md
+  0002-postgres-with-sqlc.md
+  0003-redis-asynq-queue.md
+  ...
+```
+
+The next ADR is the highest number + 1. Use 4-digit zero-padded numbering.
+
+### 2. Create the file
+
+```sh
+touch docs/adr/0009-circuit-breaker-thresholds.md
+```
+
+### 3. Use the template
+
+```markdown
+# ADR-0009: Circuit Breaker Thresholds For Provider Calls
+
+**Status:** Accepted
+**Date:** 2026-05-23
+**Deciders:** Bora
+
+## Context
+
+Provider calls (webhook.site in development; Twilio/SendGrid/FCM in production) can fail in patterns that hurt the system if we keep retrying blindly: a regional outage causes every call to time out, exhausting worker concurrency and growing the queue without making progress.
+
+We have introduced a circuit breaker (via `sony/gobreaker`). The question is: what thresholds?
+
+## Decision
+
+We use the following settings for the per-provider circuit breaker:
+
+- **Trip threshold:** 5 consecutive failures within 10 seconds.
+- **Open duration:** 30 seconds before attempting half-open.
+- **Half-open probe:** 1 request; if it succeeds, close; if it fails, re-open for another 30 seconds.
+
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/quality/add-prometheus-metric/SKILL.md
+Content:
+# Skill: add-prometheus-metric
+
+## Purpose
+
+Add a Prometheus counter, gauge, or histogram so a new piece of system behaviour becomes observable.
+
+## When To Use
+
+- A new code path needs to be measurable (rate, total, latency).
+- An alert rule needs a metric that does not exist yet.
+- An operator asks ""how often does X happen?"" and the answer is currently in logs only.
+
+## Prerequisites
+
+- The metric does not already exist (check `internal/infrastructure/metrics/`).
+- You can name the metric per the Prometheus naming guide.
+- You know the labels (low cardinality only — never IDs, never URLs with parameters, never user input).
+
+## Steps
+
+### 1. Choose the metric type
+
+| Type | When |
+|---|---|
+| Counter | Monotonically increasing count of events. Examples: notifications sent, errors. |
+| Gauge | A value that goes up and down. Examples: queue depth, in-flight requests, circuit breaker state. |
+| Histogram | Distribution of values. Examples: request latency, message size. |
+| Summary | Almost always prefer histogram. |
+
+### 2. Choose the name
+
+Format: `<namespace>_<subsystem>_<name>_<unit>`.
+
+Our namespace is `notifications`. Subsystems include `api`, `worker`, `queue`, `provider`, `db`, `redis`.
+
+Examples:
+
+- `notifications_worker_attempts_total{channel,outcome}` — counter
+- `notifications_queue_depth{queue}` — gauge
+- `notifications_provider_call_duration_seconds{channel,provider}` — histogram
+
+Units:
+
+- `_total` suffix for counters.
+- `_seconds` for durations (never milliseconds).
+- `_bytes` for sizes.
+- No suffix for unitless gauges.
+
+### 3. Choose the labels carefully
+
+**Rule: total cardinality across all label combinations must stay bounded.** Targets:
+
+- 3-5 channel values.
+- ~10 endpoint paths.
+- ~5 status codes.
+
+That is at most a few hundred series per metric. **N
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/core/add-migration/SKILL.md
+Content:
+# Skill: add-migration
+
+## Purpose
+
+Add a database migration (DDL or DML) that is versioned, reversible, and compatible with the existing sqlc-generated query layer.
+
+## When To Use
+
+- You are changing the database schema: adding/altering/dropping tables, columns, indexes, constraints, or types.
+- You are seeding required reference data (rare; prefer code-based seeds).
+
+## Prerequisites
+
+- `golang-migrate` is installed locally or available via `make migrate-create`.
+- The change is necessary; you have considered whether it can be done with an existing schema first.
+- You have an entry in the relevant ADR if this is a significant schema change.
+
+## Steps
+
+### 1. Create the migration file pair
+
+```sh
+make migrate-create name=add_notifications_priority_index
+```
+
+This creates two files in `api/migrations/`:
+
+- `NNNNNN_add_notifications_priority_index.up.sql`
+- `NNNNNN_add_notifications_priority_index.down.sql`
+
+Both files **must** exist and **must** contain real, reversible SQL. An empty `down` migration is a defect.
+
+### 2. Write the `up` migration
+
+Follow these rules:
+
+- One logical change per migration. Do not bundle ""add column X and rename table Y"" together.
+- Use `IF NOT EXISTS` / `IF EXISTS` when adding/removing constraints to make migrations idempotent for crash recovery.
+- For new columns: `ADD COLUMN name TYPE NOT NULL DEFAULT <value>` so existing rows are valid.
+- For indexes on large tables (notifications): `CREATE INDEX CONCURRENTLY` to avoid locks. Wrap with explicit transaction handling because `CONCURRENTLY` cannot run in a transaction.
+- For renames: avoid them. Add new, copy, drop old in separate migrations. Renames break in-flight deployments.
+
+Example:
+
+```sql
+-- up.sql
+ALTER TABLE notifications
+    ADD COLUMN IF NOT EXISTS priority TEXT NOT NULL DEFAUL
+
+--- SKILL ---
+
+Skill name: [unavailable]
+Description: [unavailable]
+Path: .claude/skills/core/add-endpoint/SKILL.md
+Content:
+# Skill: add-endpoint
+
+## Purpose
+
+Add a new HTTP endpoint to the API, spec-first, with handler, tests, and documentation.
+
+## When To Use
+
+- You are adding a new path or method to the public HTTP API.
+- The endpoint will be reachable from API consumers or the dashboard.
+
+## Prerequisites
+
+- The use case the endpoint will invoke already exists (see `add-use-case`).
+- You understand which existing middleware applies (auth, rate limit, idempotency).
+
+## Steps
+
+### 1. Update the OpenAPI spec first
+
+Open `api/api/openapi.yaml`. Add the new path under `paths:`. Include:
+
+- HTTP method and summary.
+- Path parameters with types and descriptions.
+- Query parameters with types, descriptions, and defaults.
+- Request body schema with `$ref` to a `components/schemas/` definition.
+- All response codes (200/201/202/400/404/409/500) with body schemas. Use `Problem` schema for 4xx and 5xx.
+- `Idempotency-Key` parameter on POST endpoints.
+
+Validate the spec:
+
+```sh
+make openapi-lint
+```
+
+Commit: `docs(openapi): add <method> <path> specification`
+
+### 2. Regenerate the server interface
+
+```sh
+make openapi-generate
+```
+
+This refreshes `api/internal/adapters/http/generated/`. The generated interface gains a new method for the new endpoint. Do not edit generated files.
+
+Commit: `chore(adapter/http): regenerate server interface for new endpoint`
+
+### 3. Write the failing handler test
+
+In `api/internal/adapters/http/handlers/<resource>_test.go`:
+
+- Build a fake use case and inject it into the handler.
+- Use `httptest.NewRequest` and `httptest.NewRecorder`.
+- Test happy path: 2xx with expected body.
+- Test each error path: 400 (validation), 404 (not found), 409 (idempotency conflict), 500 (downstream error).
+- Test request validation: missing required fields, wrong types, value out of range.
+-"
+teddashh/claude-idea-review-skill,1,1,"Skill name: idea-review-panel
+Description: Validate product, startup, content, creator-IP, community, or business ideas with a 5/12/16-round Claude Code review panel.
+Path: SKILL.md
+Content:
+---
+name: idea-review-panel
+description: Validate product, startup, content, creator-IP, community, or business ideas with a 5/12/16-round Claude Code review panel.
+---
+
+# Idea Review Panel
+
+Use this skill when the user asks Claude Code to validate, pressure-test, or decide whether an idea is worth building.
+
+The skill is for idea validation, not casual encouragement. It should produce saved round-by-round analysis and a concrete final conclusion.
+
+## Output
+
+Create a review workspace unless the user asks for inline-only output:
+
+```text
+.idea-review/<short-slug>/
+├── input.md
+├── rounds/
+│   ├── round-01.md
+│   ├── round-02.md
+│   └── ...
+├── final.md
+├── report.md
+└── report.html
+```
+
+### Running the bundled scripts
+
+The helper scripts live in this skill's `scripts/` directory. Reference them by absolute path: substitute `<skill-dir>` with the folder that contains this `SKILL.md` (Claude Code provides the skill's location when it loads). Run them from the user's working directory so the `.idea-review/` workspace is created where the user expects it, not inside the skill folder. On Windows, use `python` instead of `python3`.
+
+Scaffold a workspace with:
+
+```bash
+python3 ""<skill-dir>/scripts/init_review.py"" --idea ""<idea text>"" --rounds 5
+```
+
+Render final reports with:
+
+```bash
+python3 ""<skill-dir>/scripts/render_report.py"" <review-workspace>
+```
+
+## Startup Checks
+
+Before running the review:
+
+1. Check which native CLIs/accounts are usable:
+
+   ```bash
+   python3 ""<skill-dir>/scripts/check_providers.py"" --smoke
+   ```
+
+2. If a CLI exists but cannot answer, say `測不到帳號` for that provider.
+3. If Codex / Antigravity-Gemini / xAI-Grok is unavailable, ask once whether the user has an API key and whether they prefer original provider API or OpenRouter.
+4. Do not block indefini"
+SteffenPL/EHT,1,1,"Skill name: visual-html-communication
+Description: Use when a response would be clearer as a self-contained visual HTML artifact instead of Markdown: plans, reviews, comparisons, diagrams, reports, explainers, prototypes, or small editors.
+Path: .codex/skills/visual-html-communication/SKILL.md
+Content:
+---
+name: visual-html-communication
+description: ""Use when a response would be clearer as a self-contained visual HTML artifact instead of Markdown: plans, reviews, comparisons, diagrams, reports, explainers, prototypes, or small editors.""
+---
+
+# Visual HTML Communication
+
+When Markdown would become a wall of text, create a single self-contained `.html` file the user can open directly.
+
+Use HTML especially for:
+- Side-by-side options, trade-offs, timelines, flows, maps, dashboards, annotated diffs, diagrams, slide decks, interactive explainers, and tiny editors.
+- Work where layout, color, motion, filtering, toggles, collapsible sections, or export buttons make the idea easier to understand.
+
+Rules:
+- Keep it one file: inline CSS and JS, no build step unless the user asks.
+- Lead with the useful artifact, not prose about the artifact.
+- Design for scanning: clear hierarchy, compact sections, labels, tables, cards only for repeated items.
+- Make the artifact interactive only when interaction improves judgment or feedback.
+- Include source/context notes inside the page when facts, files, commits, or decisions matter.
+- End with an obvious way to act: recommendation, next steps, copy/export button, or links into relevant files.
+
+Default location: save artifacts under `docs/html/` with a short kebab-case name.
+"
