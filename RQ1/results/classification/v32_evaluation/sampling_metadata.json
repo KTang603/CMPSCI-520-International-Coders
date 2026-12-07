@@ -1,0 +1,9 @@
+{
+  "population_file": "RQ1\\results\\eligible_population\\eligible_repositories_verified.csv",
+  "population_size": 132379,
+  "sample_size": 1100,
+  "sampling_method": "Simple random sampling without replacement",
+  "random_seed": 520,
+  "sample_file": "RQ1\\results\\classification\\v32_evaluation\\eligible_sample_1100.csv",
+  "generated_at_utc": "2026-12-01T03:32:08.344309+00:00"
+}
