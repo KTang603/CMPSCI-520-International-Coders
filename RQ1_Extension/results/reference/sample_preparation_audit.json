@@ -1,0 +1,13 @@
+{
+  "eligible_repositories": 132379,
+  "sampling_seed": 520,
+  "ordered_sample_sha256": "d47027dd71a2b62093dc8c01744d8e56095b4830368574a134c6f048580b5397",
+  "repositories": 1100,
+  "frozen_placements_matched": 9647,
+  "metadata_fields_replayed": [
+    "repo_full_name",
+    "description",
+    "language"
+  ],
+  "rule_categories_scores_and_margins_matched": 1100
+}

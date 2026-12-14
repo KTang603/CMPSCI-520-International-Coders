@@ -1,0 +1,75 @@
+{
+  "summary_equal_except_timestamp": true,
+  "outputs": {
+    "location_summary.csv": {
+      "match": true,
+      "sha256": "48e36c16873e731761ba7c6e443079bb0ece18c0442ba6094a96fbeeadb98bb9",
+      "comparison": "file bytes"
+    },
+    "content_repository_placements.csv.gz": {
+      "match": true,
+      "sha256": "878a30a78f6cde0380c440d0725b50085fcd02b9bb84b7c7bd8b59f2fa51661d",
+      "comparison": "decompressed payload"
+    },
+    "top_reused.csv": {
+      "match": true,
+      "sha256": "563f50491f0f296f782c4786eeb1ed3ccd36047bb1d4c7807535abbed5c6ecaa",
+      "comparison": "file bytes"
+    },
+    "lorenz_curve.png": {
+      "match": true,
+      "sha256": "d21d4e68831bb73299e43f8e92a4668b2e65ecf9d1e3b415767adf0d896038a1",
+      "comparison": "file bytes"
+    },
+    "reuse_distribution.csv": {
+      "match": true,
+      "sha256": "0b6a1e63a0323eeb474bb219fa233700478d6ac9f967046d04b7a9493442717e",
+      "comparison": "file bytes"
+    },
+    "repository_classification_inputs.csv": {
+      "match": true,
+      "sha256": "470d53f94b72f58ab7f68d038e3dda3febc0e7c2ddcc00f2db8818ab08f581b1",
+      "comparison": "file bytes"
+    },
+    "filename_variants.csv": {
+      "match": true,
+      "sha256": "d06c734191cd654d1a6a687595a2613be32d935fb618540762a712ca56621195",
+      "comparison": "file bytes"
+    },
+    "reuse_by_content.csv": {
+      "match": true,
+      "sha256": "7c3c50a36cbbc7536bb055fbe24b1953532fcf7ea1b9740792ea478e148c5628",
+      "comparison": "file bytes"
+    },
+    "concentration.csv": {
+      "match": true,
+      "sha256": "d614cbf063bb255cd806b084c0fb08c8dbfff1ea64af12f4a17eaba4f1dec4ec",
+      "comparison": "file bytes"
+    },
+    "reuse_distribution.png": {
+      "match": true,
+      "sha256": "6272169a839d09cdae2ec396954f527e468e747d53429c79a6e4f300f4c24ade",
+      "comparison": "file bytes"
+    },
+    "fork_summary.csv": {
+      "match": true,
+      "sha256": "74717609655fe2407ac9e4504294fc4c7744eed6159ae468519527cf7501f1d7",
+      "comparison": "file bytes"
+    },
+    "repository_reuse.csv": {
+      "match": true,
+      "sha256": "dc176aa18b5a2ebce3463130f45640c4976df9cdba86dd22ec092349c6f56048",
+      "comparison": "file bytes"
+    },
+    "manual_review_candidates.csv": {
+      "match": true,
+      "sha256": "c59bc4c2204fad33a91c868a0c5bfcfefc0801f38ece9b9787edba06611b970a",
+      "comparison": "file bytes"
+    },
+    "reuse_ccdf.csv": {
+      "match": true,
+      "sha256": "9d0e60bc3435cb09708d0cbd220ec4f88039e0f08afc78859e0e6de6fbadbb81",
+      "comparison": "file bytes"
+    }
+  }
+}

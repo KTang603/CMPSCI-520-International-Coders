@@ -5,9 +5,9 @@ The included `original_full_rq1.py` is byte-identical to the original saved `ful
 From the repository root, with the original raw database available:
 
 ```bash
-python3 RQ1/verification/confirm_rq1.py \
+python RQ1_Extension/verification/confirm_rq1.py \
   --db data/raw/agent_skills_release.db \
-  --output RQ1/results/sample_category_confirmation \
+  --output .work/raw/historical-confirmation \
   --no-figures
 ```
 
@@ -17,4 +17,4 @@ Read `verification.json` and `comparison.csv`. `all_match: true` means all numer
 
 ## Completed here
 
-`export_confirmation/` contains the completed check using the original grouped placements export and repository metadata, not the 44 GB source DB. Multiplicities are reconstructed as artifact rows with path-related fields left NULL. 175 numeric metrics match; 20 are undefined-value conventions across categories with no reuse. The raw-subset function was tested on a small SQLite fixture for exact filtering and source preservation. The raw full-dataset extraction itself still needs to run on the machine with the original database. Confidence intervals and full-reference reuse are extension-only metrics and are not verified by the original script.
+The exports and the raw SQLite subsets each matched 175 numeric metrics and 20 undefined-value conventions. The export check reconstructs artifact rows from grouped placement multiplicities and leaves path fields NULL. The original RQ1 script verifies the concentration metrics. The extension code separately computes confidence intervals and full-reference reuse. [Raw comparison](../results/sample_category_confirmation/comparison.csv) · [Export verification](../results/sensitivity/historical_export_verification.json)

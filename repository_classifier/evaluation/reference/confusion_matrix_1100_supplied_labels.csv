@@ -1,0 +1,16 @@
+human_label,agent_skill_collection,application,catalog_collection,dataset,developer_tool,documentation,education_tutorial,infrastructure_config,library_framework,other,personal_portfolio,plugin_extension,research,template_scaffold,unknown
+agent_skill_collection,153,16,0,0,13,1,0,0,6,0,0,0,1,0,26
+application,4,215,0,0,22,0,2,0,12,0,1,0,1,0,20
+catalog_collection,8,3,3,0,1,0,0,0,1,0,0,4,1,0,2
+dataset,0,1,0,1,0,0,0,0,2,0,0,0,0,0,1
+developer_tool,5,14,0,0,76,1,0,0,22,0,0,0,1,0,8
+documentation,1,2,0,1,0,11,2,0,3,0,0,0,0,0,3
+education_tutorial,3,12,0,0,0,0,19,3,1,0,0,0,0,0,6
+infrastructure_config,2,17,0,0,9,0,0,34,5,0,0,0,0,0,14
+library_framework,0,2,0,0,2,0,0,0,88,0,0,0,2,0,3
+other,0,3,0,0,1,0,0,0,3,0,0,0,0,0,1
+personal_portfolio,0,2,0,0,1,0,0,0,0,0,6,0,0,0,2
+plugin_extension,8,18,0,0,21,1,0,2,23,0,0,52,0,0,7
+research,0,1,0,0,3,0,0,0,0,0,0,0,9,0,0
+template_scaffold,0,4,0,0,6,0,0,0,4,0,0,0,0,26,3
+unknown,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

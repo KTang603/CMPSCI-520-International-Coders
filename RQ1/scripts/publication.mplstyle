@@ -1,0 +1,16 @@
+figure.dpi: 110
+savefig.dpi: 240
+savefig.bbox: tight
+pdf.fonttype: 42
+font.family: DejaVu Sans
+font.size: 10
+axes.titlesize: 13
+axes.titleweight: bold
+axes.labelcolor: 253346
+axes.edgecolor: B4C0CE
+axes.spines.top: False
+axes.spines.right: False
+grid.color: E4EAF0
+xtick.color: 405167
+ytick.color: 405167
+legend.frameon: False

@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-10-31T00:58:22.720270+00:00",
+  "generated_at_utc": "2026-12-05T23:48:39.839587+00:00",
   "scope": "All valid artifact rows from local GitSkills SQLite release",
   "input": {
-    "db_path": "/Users/arabeea/Documents/Masters/CS520/CMPSCI-520-International-Coders/data/raw/agent_skills_release.db",
+    "db_path": "data/raw/agent_skills_release.db",
     "db_bytes": 44388249600,
     "table_counts": {
       "artifacts": 3797117,

@@ -1,0 +1,41 @@
+{
+  "sample_size": 1100,
+  "eligible_repositories_reported": 132379,
+  "total_repository_records": 282200,
+  "sampling_reported": "Simple random sampling without replacement",
+  "sampling_seed": 520,
+  "eligibility_predicate": {
+    "nonblank_repository_fields": [
+      "description",
+      "language"
+    ],
+    "at_least_one_artifact": {
+      "content_fetched": 1
+    },
+    "basis": "Raw SQLite reconstruction with an exact match to the 132,379 frame size and all 1,100 ordered upstream sample IDs"
+  },
+  "power_analysis_parameters": null,
+  "classifier_version": "3.0.0",
+  "taxonomy_version": "v2-2026-11",
+  "ollama_model_reported": "gpt-oss:20b",
+  "original_model_digest": null,
+  "original_evaluation_exclusion": {
+    "repo_full_name": "Ensea-upb/compass-v2",
+    "reason": "The GitHub repository page was inaccessible during review, and the supplied description/evidence does not establish the primary purpose. Retained unknown rather than infer a category.",
+    "source": "Upstream adjudication change log and final evaluation README, ec3c00f"
+  },
+  "reported_evaluation": {
+    "human_adjudicable": 1099,
+    "usable": 1004,
+    "correct": 693,
+    "incorrect": 311,
+    "abstentions": 95
+  },
+  "sampling_generated_at_utc": "2026-12-01T03:32:08.344309+00:00",
+  "original_frame_filename": "eligible_repositories_verified.csv",
+  "original_ordered_frame_available": false,
+  "adjudication_source_commit": "ec3c00f3a08b1b74418060912e781f506c72f562",
+  "ordered_sample_sha256": "d47027dd71a2b62093dc8c01744d8e56095b4830368574a134c6f048580b5397",
+  "ordered_frame_reconstruction": "Distinct case-sensitive repository IDs with a nonblank repository description and language and at least one artifact with content_fetched = 1, sorted by repository ID.",
+  "sampling_algorithm": "random.Random(520).sample(sorted_eligible_repository_ids, 1100), verified against the original sample order"
+}

@@ -1,0 +1,9 @@
+﻿{
+  "file_occurrences": 3797117,
+  "distinct_content_hashes": 1877981,
+  "representative_rows": 1877981,
+  "repositories_with_artifacts": 282200,
+  "empty_hashes": 0,
+  "representative_invariant_holds": true,
+  "warnings": []
+}

@@ -4,17 +4,16 @@ This analysis uses the 1,100-repository annotation snapshot supplied by the team
 
 ## Reproduce
 
-From the project root, merge the `RQ1/` contents of this ZIP into the existing repository. The package includes the annotation snapshot, reference summary, Python source, tests and generated results. The two large original RQ1 input exports are intentionally not duplicated. Adjust their paths if your full run is elsewhere.
+Complete the [SQLite workflow](../../README.md#workflow-2--original-gitskills-release) from the repository root. Use its grouped placement and repository reuse exports for this historical analysis.
 
 ```bash
-python3 -m pip install matplotlib scipy
-python3 -m unittest discover -s RQ1/extensions -p 'test_*.py' -v
-python3 RQ1/extensions/analyze_sample_rq1.py \
-  --annotations RQ1/extensions/inputs/human_annotation_master.csv \
-  --placements RQ1/results/full/content_repository_placements.csv.gz \
-  --repository-reuse RQ1/results/full/repository_reuse.csv \
-  --full-summary RQ1/extensions/inputs/full_summary_reference.json \
-  --output RQ1/results/sample_category_rq1
+python -m unittest discover -s RQ1_Extension/extensions -v
+python RQ1_Extension/extensions/analyze_sample_rq1.py \
+  --annotations RQ1_Extension/extensions/inputs/human_annotation_master.csv \
+  --placements .work/raw/full/content_repository_placements.csv.gz \
+  --repository-reuse .work/raw/full/repository_reuse.csv \
+  --full-summary RQ1_Extension/extensions/inputs/full_summary_reference.json \
+  --output .work/raw/historical-extension
 ```
 
 The input placement file must have columns `file_sha,repo_full_name,files_in_repository` and be sorted by hash then repository, with one row per pair. The original export meets these requirements. The code checks full-dataset summary metrics and each sampled repository's artifact/hash totals against the repository export. Uses seed 42 for size-matched sampling. To rerun with revised labels, change the annotations input and choose a separate output directory.

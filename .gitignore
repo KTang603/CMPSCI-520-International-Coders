@@ -1,13 +1,32 @@
 .DS_Store
-
-# GitSkills datasets
-/data/raw/*.db
-/data/raw/*.zip
-.venv
-venv
-
-# Generated RQ1 analysis data
-/RQ1/results/full/
-
-# Local backup scripts
-/RQ1/scripts/gitskills_sqlite_backup.py
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+/.work/
+/replication/
+/RQ2/
+/RQ3/
+/data/raw/*
+!/data/raw/.gitignore
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.duckdb
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.log
+/RQ1/results/full/content_repository_placements.csv.gz
+/RQ1/results/full/repository_classification_inputs.csv
+/RQ1/results/full/repository_reuse.csv
+/RQ1/results/full/reuse_by_content.csv

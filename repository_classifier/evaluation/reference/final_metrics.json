@@ -1,0 +1,19 @@
+{
+  "evaluation_basis": "Adjudicated human annotations; human_label=unknown excluded from class-based metrics",
+  "repositories_in_sample": 1100,
+  "human_adjudicable_repositories": 1099,
+  "human_unknown_excluded": 1,
+  "usable_classifier_predictions_on_adjudicable_repositories": 1004,
+  "classifier_abstentions_on_adjudicable_repositories": 95,
+  "correct_usable_predictions": 693,
+  "incorrect_usable_predictions": 311,
+  "selective_accuracy": 0.6902390438247012,
+  "evaluation_coverage": 0.913557779799818,
+  "end_to_end_exact_match_yield": 0.6305732484076433,
+  "macro_precision_14_classes": 0.7073107261029346,
+  "macro_recall_14_classes": 0.5427701929250998,
+  "macro_f1_14_classes": 0.5749531496253661,
+  "weighted_f1_14_classes": 0.6809213731744295,
+  "unknown_classifier_outputs_all_1100": 96,
+  "classifier_category_output_rate_all_1100": 0.9127272727272727
+}

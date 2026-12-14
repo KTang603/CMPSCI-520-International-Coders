@@ -17,12 +17,11 @@ The original `classify.py`, its in-progress `gpt-oss:20b` job, and existing CSV 
 9. Full-dataset execution: SQLite checkpoint/resume, bounded LLM calls, transaction checkpoints, model/input fingerprint guards, statuses, versioned metadata, retry failed cases, final CSV export.
 10. Evaluation: accuracy, per-class precision/recall/F1, macro-F1, confusion matrix, selective accuracy, processing/automatic coverage, metadata-group breakdown, paired v1 vs v2 comparison.
 
-## Install safely in your repository
+## Setup
 
-Extract `GitSkills_Classifier_v2_Overlay.zip` from the **repository root**. The archive includes only new v2 files under `repository_classifier/`; it does not contain or overwrite your existing `classify.py`.
+Run these commands from the repository root. The historical V2 workflow uses the classifier files in this directory.
 
 ```bash
-cd ~/Documents/Masters/CS520/CMPSCI-520-International-Coders
 source .venv/bin/activate
 python3 -m pip install -r repository_classifier/requirements-v2.txt
 python3 -m unittest discover -s repository_classifier/tests -p 'test_v2.py' -v

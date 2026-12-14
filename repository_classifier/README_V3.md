@@ -2,23 +2,20 @@
 
 **Goal:** produce one auditable processing record for *every* GitSkills repository, maximize **reliable** categories through local evidence + GitHub enrichment + validated ML + selective local Ollama, and preserve an explicit `unknown` status when there is no trustworthy evidence. **Zero unsupported accuracy claims.**
 
-This is an improved, **full-source**, additive package built on your colleague's `classifier_v2.zip`. It includes `classify.py`, all V2 files/tests and V3 source/tests. You don't need a second ZIP. `classify_v3.py` provides the incremental pipeline; `classify_v2.py` remains available for dataset audit, deduplication, local evidence extraction, human sampling, training and evaluation.
+`classify_v3.py` provides the original incremental pipeline. `classify_v2.py` handles dataset checks, deduplication, local evidence extraction, annotation sampling, training, and evaluation. The [submission workflow](../README.md) uses the frozen predictions and its documented inference entry point.
 
 **Real-data smoke test performed:** 282,200 rows in the available GitSkills metadata export -> 282,191 unique repositories; V3 seed wrote **282,191 distinct SQLite records** with 55,722 unvalidated rule suggestions and 226,469 abstentions. This deliberately matches the colleague's baseline counts; **it is not increased accuracy**. 17 offline tests passed. GitHub live requests, the full 44 GB local SQLite artifact extraction, supervised ML training (requiring independent annotations), and Ollama on the user's Mac **have NOT been executed or verified here**.
 
-## Install (macOS / Linux)
+## Setup
 
-Extract the ZIP **into the root of the GitSkills team repo**. The ZIP has the `repository_classifier/` directory already. It can be installed on a new branch without changing RQ1/RQ2 results.
+Run these commands from the repository root in the environment described in the main README.
 
 ```bash
-cd ~/Documents/Masters/CS520/CMPSCI-520-International-Coders
-git switch -c feat/repository-classifier-v3
-unzip -n ~/Downloads/GitSkills_Classifier_V3_Complete.zip
 python3 -m pip install -r repository_classifier/requirements-v2.txt
 python3 -m unittest discover -s repository_classifier/tests -p 'test_v*.py' -v
 ```
 
-If existing files differ from the bundle, **review the diff instead of blindly overwriting them**. `unzip -n` preserves existing files. Run `python3 repository_classifier/classify_v3.py --help` to see the new commands. Windows: use `py` instead of `python3`, and extract with File Explorer or PowerShell.
+Run `python3 repository_classifier/classify_v3.py --help` for the original pipeline's options.
 
 ## Files and variables
 

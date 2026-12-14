@@ -1,0 +1,26 @@
+{
+  "source": "Verified GitSkills v1.0.0 SQLite release",
+  "table_counts": {
+    "artifacts": 3797117,
+    "repos": 282200,
+    "artifact_siblings": 7264865,
+    "mining_runs": 7
+  },
+  "metrics": {
+    "unique_hashes": 1877981,
+    "file_occurrences": 3797117,
+    "placements": 3127142,
+    "extra_placements": 1249161,
+    "multi_repo_hashes": 306088,
+    "maximum_repo_count": 951,
+    "gini_extra_placements": 0.9430340491233182,
+    "gini_repo_placements": 0.3767022270932799,
+    "fraction_reused_across_repositories": 0.16298780445595562,
+    "duplicate_occurrences_beyond_first": 1919136,
+    "duplicate_file_fraction": 0.5054192430730999,
+    "top_1pct_share_of_extra_placements": 0.5194510555484841
+  },
+  "matched_reference_table_checksums": 12,
+  "original_implementation_run_at_utc": "2026-12-13T23:02:14.442500+00:00",
+  "consolidated_implementation_run_at_utc": "2026-12-13T23:11:37.911437+00:00"
+}

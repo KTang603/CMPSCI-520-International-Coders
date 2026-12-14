@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full GitSkills RQ1: exact-content reuse concentration from local SQLite.
 
-No third-party dependency for analysis. matplotlib optional for figures.
+The analysis uses Python’s standard library. Use plot_rq1.py for figures.
 Input database is always opened read-only. Outputs are streamed to CSV/gzip.
 If --labels is supplied, classify-only analyses are performed on validated labels.
 """
@@ -84,50 +84,50 @@ def gini(dist, transform):
     return weighted_sum / (n * total)
 
 
-def draw_figures(hist, output: Path):
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-    except ImportError:
-        return ["matplotlib unavailable: CSV figures remain reproducible"]
-    names = []
-    x = [k for k, v in sorted(hist.items()) if k > 0 and v > 0]
-    y = [hist[k] for k in x]
-    if x:
-        fig, ax = plt.subplots(figsize=(8, 5))
-        ax.scatter(x, y, s=14)
-        ax.set(xscale="log", yscale="log", xlabel="Distinct repositories per content hash",
-               ylabel="Number of distinct contents", title="GitSkills RQ1: Full reuse distribution")
-        fig.tight_layout()
-        file = output / "reuse_distribution.png"
-        fig.savefig(file, dpi=200)
-        plt.close(fig)
-        names.append(file.name)
-    n = sum(hist.values())
-    total = sum((k - 1) * count for k, count in hist.items())
-    if n and total:
-        accumulated_n = 0
-        accumulated_extra = 0
-        px, py = [0], [0]
-        for k, count in sorted(hist.items()):
-            accumulated_n += count
-            accumulated_extra += count * (k - 1)
-            px.append(accumulated_n / n)
-            py.append(accumulated_extra / total)
-        fig, ax = plt.subplots(figsize=(7, 6))
-        ax.plot(px, py, label="Observed")
-        ax.plot([0, 1], [0, 1], linestyle="--", label="Equal concentration")
-        ax.set(xlabel="Cumulative share of contents (least reused first)",
-               ylabel="Cumulative share of additional repo placements",
-               title="GitSkills RQ1: Lorenz curve")
-        ax.legend()
-        fig.tight_layout()
-        file = output / "lorenz_curve.png"
-        fig.savefig(file, dpi=200)
-        plt.close(fig)
-        names.append(file.name)
-    return names
+def histogram_metrics(hist, occurrences):
+    unique = sum(hist.values())
+    if not unique:
+        raise ValueError("No valid content hashes found")
+    placements = sum(count * contents for count, contents in hist.items())
+    extra = placements - unique
+    shared = sum(contents for count, contents in hist.items() if count >= 2)
+    top_extra = top_share(hist, unique, 0.01)[1]
+    return {
+        "unique_hashes": unique,
+        "file_occurrences": occurrences,
+        "placements": placements,
+        "extra_placements": extra,
+        "multi_repo_hashes": shared,
+        "maximum_repo_count": max(hist),
+        "gini_extra_placements": gini(hist, lambda count: count - 1),
+        "gini_repo_placements": gini(hist, lambda count: count),
+        "fraction_reused_across_repositories": shared / unique,
+        "duplicate_occurrences_beyond_first": occurrences - unique,
+        "duplicate_file_fraction": (occurrences - unique) / occurrences,
+        "top_1pct_share_of_extra_placements": top_extra / extra if extra else 0,
+    }
+
+
+def write_reuse_tables(output, hist, stats):
+    csv_stream(output / "reuse_distribution.csv",
+               ["distinct_repositories", "unique_contents"], sorted(hist.items()))
+    tail = 0
+    ccdf = []
+    for count in sorted(hist, reverse=True):
+        tail += hist[count]
+        ccdf.append((count, tail, tail / stats["unique_hashes"]))
+    csv_stream(output / "reuse_ccdf.csv", ["at_least_repositories", "contents", "fraction_contents"],
+               reversed(ccdf))
+    concentration = []
+    for fraction in (0.001, 0.01, 0.05, 0.10, 0.20):
+        count, extra = top_share(hist, stats["unique_hashes"], fraction)
+        _, placements = top_share(hist, stats["unique_hashes"], fraction, extra=False)
+        concentration.append((fraction, count, extra,
+                              extra / stats["extra_placements"] if stats["extra_placements"] else 0,
+                              placements, placements / stats["placements"]))
+    csv_stream(output / "concentration.csv",
+               ["top_fraction", "content_count", "extra_placements", "share_extra_placements",
+                "repo_placements", "share_repo_placements"], concentration)
 
 
 def read_labels(path: Path):
@@ -149,7 +149,7 @@ def read_labels(path: Path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--db", type=Path, required=True, help="Path to full SQLite release")
-    ap.add_argument("--output-dir", type=Path, default=Path("RQ1/results/full"))
+    ap.add_argument("--output-dir", type=Path, default=Path(".work/raw/full"))
     ap.add_argument("--labels", type=Path, help="Optional verified repo_full_name,category CSV")
     ap.add_argument("--expected-full", action="store_true", help="Require official full-release table sizes")
     args = ap.parse_args()
@@ -174,7 +174,7 @@ def main():
                    SUM(CASE WHEN dedup_primary = 1 THEN 1 ELSE 0 END)
             FROM artifacts
         """).fetchone()
-        audit = {"db_path": str(args.db.resolve()), "db_bytes": args.db.stat().st_size,
+        audit = {"db_path": args.db.name, "db_bytes": args.db.stat().st_size,
                  "table_counts": table_counts, "empty_hash_rows": quality[1] or 0,
                  "empty_repo_rows": quality[2] or 0, "dedup_primary_rows": quality[3] or 0}
         csv_stream(output / "filename_variants.csv", ["filename", "occurrences"],
@@ -183,8 +183,8 @@ def main():
         print("Grouping all content hashes (exact byte identity)...", flush=True)
         # Streaming the SQL result avoids materializing 1.88M hashes in Python.
         hist = Counter()
-        stats = {"unique_hashes": 0, "file_occurrences": 0, "placements": 0, "extra_placements": 0,
-                 "multi_repo_hashes": 0, "maximum_repo_count": 0}
+        occurrences = 0
+        unique = 0
         leaders = []
         with (output / "reuse_by_content.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
@@ -192,14 +192,10 @@ def main():
             query = f"""SELECT file_sha, COUNT(*) AS occurrences, COUNT(DISTINCT repo_full_name) AS repos
                         FROM artifacts WHERE {where} GROUP BY file_sha"""
             for sha, occ, nrepo in db.execute(query):
-                stats["unique_hashes"] += 1
-                if stats["unique_hashes"] % 200000 == 0:
-                    print(f"  Processed {stats['unique_hashes']:,} distinct contents...", flush=True)
-                stats["file_occurrences"] += occ
-                stats["placements"] += nrepo
-                stats["extra_placements"] += nrepo - 1
-                stats["multi_repo_hashes"] += nrepo >= 2
-                stats["maximum_repo_count"] = max(stats["maximum_repo_count"], nrepo)
+                unique += 1
+                if unique % 200000 == 0:
+                    print(f"  Processed {unique:,} distinct contents...", flush=True)
+                occurrences += occ
                 hist[nrepo] += 1
                 writer.writerow([sha, occ, nrepo, nrepo - 1])
                 candidate = (nrepo, sha, occ)
@@ -207,33 +203,11 @@ def main():
                     heapq.heappush(leaders, candidate)
                 elif candidate > leaders[0]:
                     heapq.heapreplace(leaders, candidate)
-        n = stats["unique_hashes"]
-        if not n:
-            raise ValueError("No valid content hashes found")
+        stats = histogram_metrics(hist, occurrences)
         leaders = sorted(leaders, reverse=True)
         csv_stream(output / "top_reused.csv", ["file_sha", "distinct_repositories", "file_occurrences"],
                    [(sha, r, occ) for r, sha, occ in leaders])
-        csv_stream(output / "reuse_distribution.csv", ["distinct_repositories", "unique_contents"], sorted(hist.items()))
-        tail = 0
-        ccdf = []
-        for count in sorted(hist, reverse=True):
-            tail += hist[count]
-            ccdf.append((count, tail, tail / n))
-        csv_stream(output / "reuse_ccdf.csv", ["at_least_repositories", "contents", "fraction_contents"], reversed(ccdf))
-        concentration = []
-        for p in (0.001, 0.01, 0.05, 0.10, 0.20):
-            count, extra = top_share(hist, n, p)
-            _, placements = top_share(hist, n, p, extra=False)
-            concentration.append((p, count, extra, extra / stats["extra_placements"] if stats["extra_placements"] else 0,
-                                  placements, placements / stats["placements"] if stats["placements"] else 0))
-        csv_stream(output / "concentration.csv", ["top_fraction", "content_count", "extra_placements",
-                                                  "share_extra_placements", "repo_placements", "share_repo_placements"], concentration)
-        stats["gini_extra_placements"] = gini(hist, lambda k: k - 1)
-        stats["gini_repo_placements"] = gini(hist, lambda k: k)
-        stats["fraction_reused_across_repositories"] = stats["multi_repo_hashes"] / n
-        stats["duplicate_occurrences_beyond_first"] = stats["file_occurrences"] - n
-        stats["duplicate_file_fraction"] = (stats["file_occurrences"] - n) / stats["file_occurrences"]
-        stats["top_1pct_share_of_extra_placements"] = concentration[1][3]
+        write_reuse_tables(output, hist, stats)
 
         labels = read_labels(args.labels) if args.labels else {}
         print("Exporting repository metadata and classification inputs...", flush=True)
@@ -318,13 +292,12 @@ def main():
             csv_stream(output / "cross_category_shared_contents.csv", ["category_a", "category_b", "shared_content_hashes"],
                        [(a, b, n) for (a, b), n in sorted(cross_categories.items())])
 
-        figures = draw_figures(hist, output)
         audit["dedup_representatives_match_unique_hashes"] = (audit["dedup_primary_rows"] == stats["unique_hashes"])
         audit["total_artifacts_match_valid_occurrences"] = (table_counts["artifacts"] == stats["file_occurrences"])
         summary = {
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "scope": "All valid artifact rows from local GitSkills SQLite release",
-            "input": audit, "metrics": stats, "figures": figures,
+            "input": audit, "metrics": stats,
             "classification": {"labels_provided": bool(args.labels),
                                "labeled_repositories_in_file": len(labels),
                                "labeled_repositories_in_dataset": labeled_repos_in_dataset,

@@ -1,0 +1,7 @@
+{
+  "repository_classifier/results/classifier_predictions.csv": "8ef21cadf7b63d64faf9febd9691d7398f2a3a74123b9f128edec9af6a1d55bc",
+  "repository_classifier/data/human_annotation_master.csv": "161f318e6b8e4cd275a8a7db9a446b805e7492c54ebd5e245676853dae6fe084",
+  "RQ1_Extension/data/sample_placements.csv": "84c33823978fe942ec73323545855eebfd48cfd167d27eefb290c6f37cdf39fd",
+  "repository_classifier/data/adjudication_overrides.csv": "26a7e9e3c345ec4862182dee901441dd0b05bfe5dd0dc81feb905ae204d2b6a5",
+  "repository_classifier/data/study_design.json": "173b3bfa46ba21478bee173c80472969a3328bcb4f48739dfc61f71c7838331a"
+}
