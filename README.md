@@ -28,7 +28,7 @@ export MPLCONFIGDIR="$PWD/.work/matplotlib"
 
 ## Workflow 1 · Saved predictions and inputs
 
-This regenerates the census concentration tables from the saved histogram and recorded occurrence counts. It also recalculates sample metrics, category estimates, Wilson projections, paired sensitivity, and the official adjudicated classifier evaluation. The extension checks all columns for every category, including empty categories and unknowns.
+This regenerates the census concentration tables from the saved histogram and recorded occurrence counts. It also recalculates sample metrics, category estimates, Wilson projections, paired sensitivity, and the official adjudicated classifier evaluation. The extension checks all 14 assignable purpose categories, including empty categories. `unknown` is an abstention state, not a fifteenth purpose category.
 
 ```bash
 RUN=.work/saved
@@ -63,22 +63,90 @@ python RQ1_Extension/scripts/analyze_predictions.py \
 
 The recorded SQLite verification used a local copy matching the publisher's MD5 and the recorded SHA-256. It reproduced the census summary and all 12 historical table checksums, including the decompressed placement export. Sample preparation matched all 1,100 ordered IDs and 9,647 placements, including multiplicities and full-release hash frequencies. The Parquet mirror has an earlier independent aggregate check. A new full transfer and a new Parquet scan were outside the submission verification. [SQLite and Parquet verification records](RQ1/results/verification)
 
-### Fresh classifier inference
+> **Classifier development environment:** The repository classifier was developed on a Windows machine, and PowerShell was used to run the classifier commands. The classifier code and workflow were developed and exercised in that environment. The shell examples below use Bash-style syntax for readability; when running them in PowerShell, use PowerShell syntax for variables, environment activation, and path handling.
 
-Start the local Ollama service before running this block. A one-request smoke test verified inference, checkpointing, and export with `gpt-oss:20b` (local digest prefix `17052f91a42e`). A separate run stopped after 36 successful fresh responses. The evaluation numbers below use the saved predictions. Fresh results may vary by model digest, Ollama version, or failed requests. [Saved predictions](repository_classifier/results/classifier_predictions.csv)
+### Fresh classifier inference · full 1,100-repository run
+
+This section documents how to run V3 inference from the prepared 1,100-repository sample. It is separate from **reproducing the reported evaluation**, which uses the frozen predictions and does not require an LLM run.
+
+#### 1. Install and start Ollama
+
+Install Ollama using the official instructions for your operating system: [ollama.com/download](https://ollama.com/download). The project was verified on macOS; Windows and Linux setup has not been independently verified for this package.
+
+Pull the model:
+
+```bash
+ollama pull gpt-oss:20b
+ollama list
+```
+
+Ollama normally runs as a background service after installation on macOS and Windows. On Linux, start the service in a separate terminal if it is not already running:
+
+```bash
+ollama serve
+```
+
+Confirm that the local Ollama API responds:
+
+```bash
+curl http://127.0.0.1:11434/api/tags
+```
+
+The response should list `gpt-oss:20b`. Fresh inference needs approximately 16 GB of model memory plus runtime overhead. See the [gpt-oss:20b model card](https://huggingface.co/openai/gpt-oss-20b).
+
+#### 2. Prepare the 1,100-repository input
+
+Run **Workflow 2 · Original GitSkills release** through `data/scripts/prepare_sample.py`. That step creates the sample inputs under `.work/raw/inputs`, including:
+
+- `sample_metadata.csv` — the repository metadata consumed by the classifier.
+- `sample_placements.csv` — the frozen sample artifact placements used by the RQ1 extension.
+
+The sample is a simple random sample without replacement of 1,100 repositories, selected with seed 520 from the documented eligible population. See [Sampling and statistical methods](#sampling-and-statistical-methods) and the [sampling manifest](RQ1/results/classification/v32_1100/sampling_metadata.json).
+
+#### 3. Run the classifier on the full sample
+
+Run the following from the repository root, in the same shell used for the setup and sample-preparation commands:
 
 ```bash
 RUN=.work/raw
-ollama pull gpt-oss:20b
-ollama list
+mkdir -p "$RUN/fresh"
+
 python repository_classifier/scripts/classify_v3.py run-with-llm \
-  --input "$RUN/inputs/sample_metadata.csv" --store "$RUN/fresh/predictions.sqlite" \
-  --ollama-model gpt-oss:20b --scope all --max-calls 1100
-python repository_classifier/scripts/classify_v3.py status --store "$RUN/fresh/predictions.sqlite"
+  --input "$RUN/inputs/sample_metadata.csv" \
+  --store "$RUN/fresh/predictions.sqlite" \
+  --ollama-model gpt-oss:20b \
+  --scope all \
+  --max-calls 1100
+```
+
+`--scope all` selects all eligible input records, and `--max-calls 1100` caps the number of LLM calls at 1,100. It does not guarantee 1,100 successful model responses. The SQLite store checkpoints progress so the run can be inspected and resumed.
+
+#### 4. Check progress, resume, and export predictions
+
+Check the run status:
+
+```bash
+python repository_classifier/scripts/classify_v3.py status \
+  --store "$RUN/fresh/predictions.sqlite"
+```
+
+Inspect `llm_attempts_by_status` in the status output. If the run was interrupted, rerun the same `run-with-llm` command with the same input, SQLite store, and model to resume. To retry failed requests, add `--retry-failed` to that command.
+
+Export the saved predictions:
+
+```bash
 python repository_classifier/scripts/classify_v3.py export \
-  --store "$RUN/fresh/predictions.sqlite" --output "$RUN/fresh/classifier_predictions.csv"
+  --store "$RUN/fresh/predictions.sqlite" \
+  --output "$RUN/fresh/classifier_predictions.csv"
+```
+
+#### 5. Evaluate the fresh predictions and run the category analysis
+
+```bash
 python repository_classifier/scripts/evaluate_classifier.py \
-  --predictions "$RUN/fresh/classifier_predictions.csv" --output "$RUN/fresh/classifier"
+  --predictions "$RUN/fresh/classifier_predictions.csv" \
+  --output "$RUN/fresh/classifier"
+
 python RQ1_Extension/scripts/analyze_predictions.py \
   --placements "$RUN/inputs/sample_placements.csv" \
   --predictions "$RUN/fresh/classifier_predictions.csv" \
@@ -86,11 +154,24 @@ python RQ1_Extension/scripts/analyze_predictions.py \
   --output "$RUN/fresh/extension"
 ```
 
-Inspect `llm_attempts_by_status` before interpreting the fresh export. To retry failed calls, repeat the same command and add `--retry-failed`. A rules-seeded row remains when an Ollama request fails. A smaller `--max-calls` is useful for a smoke test. Reuse the same input, store, and model to resume. The saved reference checks apply to the historical predictions.
+A one-request smoke test verified inference, checkpointing, and export with `gpt-oss:20b` (local digest prefix `17052f91a42e`). A separate fresh run stopped after 36 successful responses. The reported evaluation below uses the frozen predictions, not that partial fresh run. Fresh results may vary by model digest, Ollama version, or failed requests. The saved reference checks apply to the historical predictions. See the [frozen predictions](repository_classifier/results/classifier_predictions.csv).
 
-### Classifier evidence and evaluation
+### Classifier purpose, evidence, and taxonomy
 
-The submission workflow uses V3 code from commit `968f13d60b1fe7670dffb32617b1ea6842bf480f`. V3 seeds unvalidated rule suggestions and uses structured local Ollama inference with temperature 0, thinking disabled, and output caps of 900 and 1,200 tokens. `unknown` represents abstention. [Taxonomy](repository_classifier/data/taxonomy_15_categories.md) · [Inference code](repository_classifier/scripts/v3_infer.py)
+The repository classifier assigns one of **14 purpose categories** to each sampled GitHub repository when the available evidence supports a category. `unknown` is an **abstention state**, not a purpose category and not an assumed fifteenth category. It is used when the available evidence is insufficient or does not support a sufficiently grounded assignment. The taxonomy reference file is [`taxonomy_15_categories.md`](repository_classifier/data/taxonomy_15_categories.md); its `unknown` entry documents the abstention convention, while the 14 remaining labels are the assignable purpose categories. The [annotation guidelines](repository_classifier/data/annotation_guidelines.md) describe the reference-labeling process.
+
+The submission workflow uses V3 code from commit `968f13d60b1fe7670dffb32617b1ea6842bf480f`. V3 seeds unvalidated rule suggestions and uses structured local Ollama inference with temperature 0, thinking disabled, and output caps of 900 and 1,200 tokens. See the [V3 inference code](repository_classifier/scripts/v3_infer.py).
+
+### Reproduce the reported classifier evaluation
+
+For the reported results, use the frozen predictions and run the evaluation script in **Workflow 1 · Saved predictions and inputs**. This is the recommended replication path: it does not require downloading or running the LLM again.
+
+```bash
+RUN=.work/saved
+python repository_classifier/scripts/evaluate_classifier.py --output "$RUN/classifier"
+```
+
+The frozen prediction file is [`classifier_predictions.csv`](repository_classifier/results/classifier_predictions.csv). The official evaluation report and its detailed metric definitions are in [`FINAL_EVALUATION_README.md`](RQ1/results/classification/v32_1100/evaluation/FINAL_EVALUATION_README.md). The [adjudication overlay](repository_classifier/data/adjudication_overrides.csv) reconstructs the reviewed labels from the frozen initial annotations. Use `--supplied-labels` with the evaluation script to reproduce the comparison before adjudication.
 
 All 1,100 saved records report classifier `3.0.0`, taxonomy `v2-2026-11`, and `description_only`, with empty supervised-model fields. Replaying the repository ID, description, and language reproduces every saved rule category, score, and margin. The recorded metadata level excludes populated topic, README, and root-file fields. Optional skill evidence, feature aggregates, the exact Ollama build, and the original model digest remain unverified because the original prompt logs are unavailable.
 
@@ -105,18 +186,22 @@ All 1,100 saved records report classifier `3.0.0`, taxonomy `v2-2026-11`, and `d
 | Coverage · usable / evaluated | 91.36% | 91.27% |
 | Exact-match yield · correct / evaluated | 63.06% | 63.00% |
 
-The original adjudication reviewed seven low-confidence records. It assigned `Ensea-upb/compass-v2` the reference label `unknown` because the repository was inaccessible and its supplied description did not establish its purpose. The official evaluator excludes this record from class-based metrics. It remains in the extension sample. The [adjudication overlay](repository_classifier/data/adjudication_overrides.csv) reconstructs the reviewed labels from the frozen initial annotations. Use `--supplied-labels` to reproduce the comparison before adjudication.
+The original adjudication reviewed seven low-confidence records. It assigned `Ensea-upb/compass-v2` the reference status `unknown` because the repository was inaccessible and its supplied description did not establish its purpose. `unknown` is an abstention, not one of the 14 purpose categories. The official evaluator excludes this record from class-based metrics. It remains in the extension sample.
 
-The official category scores use the 1,004 usable predictions and assign zero to undefined classes. Macro precision, recall, and F1 are 70.73%, 54.28%, and 57.50%. Weighted F1 is 68.09%. The confusion matrix includes the 95 adjudicable abstentions. The supplementary end-to-end metrics count them as missed labels. The research handoff describes prior AI assistance with the supplied reference labels. Independent human verification and inter-annotator agreement remain unestablished. [Original evaluation](RQ1/results/classification/v32_1100/evaluation/FINAL_EVALUATION_README.md) · [Annotation guidelines](repository_classifier/data/annotation_guidelines.md) · [Research handoff](RQ1_Extension/RQ1_Research_Handoff.pdf)
+The official category scores evaluate the 14 purpose categories using the 1,004 usable predictions and assign zero to undefined classes. Macro precision, recall, and F1 are 70.73%, 54.28%, and 57.50%. Weighted F1 is 68.09%. The confusion matrix includes the 95 adjudicable abstentions. The supplementary end-to-end metrics count them as missed labels. The research handoff describes prior AI assistance with the supplied reference labels. Independent human verification and inter-annotator agreement remain unestablished. See the [original evaluation](RQ1/results/classification/v32_1100/evaluation/FINAL_EVALUATION_README.md), [annotation guidelines](repository_classifier/data/annotation_guidelines.md), and [research handoff](RQ1_Extension/RQ1_Research_Handoff.pdf).
+
+### Re-run classifier inference (optional)
+
+Fresh inference is separate from reproducing the reported evaluation. It requires the local Ollama service and the `gpt-oss:20b` model. Follow the commands in **Fresh classifier inference** above to generate a new prediction file, then evaluate that file. Fresh results may vary by model digest, Ollama version, or failed requests; they are not expected to match the frozen reference predictions exactly.
 
 ## Sampling and statistical methods
 
 The sampling manifest records a simple random draw without replacement of 1,100 repositories from 132,379 eligible repositories using seed **520**. Eligibility requires a nonblank description and language and at least one artifact with `content_fetched = 1`. Sorting distinct repository IDs case-sensitively and using `random.Random(520).sample` reproduces the original order. The presentation attributes the sample size to a power analysis. Its test, effect size, significance level, and target power remain undocumented. [Original sampling manifest](RQ1/results/classification/v32_1100/sampling_metadata.json)
 
 - **Full RQ1.** A file occurrence is an artifact row. A placement is a distinct `(file_sha, repo_full_name)` pair. A hash in `r` repositories has `r − 1` additional placements. The Gini and top-percentile shares measure the concentration of these additional placements.
-- **Category reuse.** For a predicted category, divide its unique hashes that occur in at least two repositories anywhere in the fixed sample by all unique hashes found in that category. All 96 `unknown` repositories remain in the reference population. A hash may appear in multiple category denominators. The `ALL` row counts each sample hash once.
+- **Category reuse.** For each of the 14 predicted purpose categories, divide its unique hashes that occur in at least two repositories anywhere in the fixed sample by all unique hashes found in that category. `unknown` predictions are abstentions and are not treated as a fifteenth purpose category. The analysis retains the abstaining repositories in the sample-level accounting; consult the category output and analysis script for how abstentions are represented in the overall totals. A hash may appear in multiple category denominators. The `ALL` row counts each sample hash once.
 - **Reuse uncertainty.** Delete one repository at a time from the entire sample and recompute each numerator and denominator. The jackknife standard error uses `sqrt((n−1)/n × sum((θᵢ−mean(θ))²))`. The 95% interval uses the t critical value with `n−1` degrees of freedom, clipped to [0, 1]. Missing or zero-variance intervals are blank. The intervals are conditional on assigned categories and do not directly correct classification errors.
-- **Population projections.** Scale each predicted category share and its marginal 95% Wilson score interval by 132,379 eligible repositories. The 282,200-record scenario assumes the same category mix beyond eligibility. Both scenarios project classifier assignments, including `unknown`, and depend on sample representativeness. Sample reuse rates depend on the matching universe and cannot be scaled to the full dataset.
+- **Population projections.** Scale each predicted category share and its marginal 95% Wilson score interval by 132,379 eligible repositories. The 282,200-record scenario assumes the same category mix beyond eligibility. Both scenarios project the 14 purpose-category assignments; abstentions are tracked separately and are not treated as a purpose category. The projections depend on sample representativeness. Sample reuse rates depend on the matching universe and cannot be scaled to the full dataset.
 - **Sensitivity.** Reassign those same repositories using the supplied reference labels and compare category reuse rates and counts. Paired jackknife intervals use the predicted-minus-reference differences computed for the same deletion. The comparator also retains the reference category counts and projections used in the earlier presentation. This comparison measures sensitivity to assignment, and the reference annotations have their own uncertainty.
 
 ## Expected results
